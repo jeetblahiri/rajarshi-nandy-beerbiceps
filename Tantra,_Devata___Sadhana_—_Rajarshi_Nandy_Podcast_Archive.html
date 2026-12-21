@@ -1,0 +1,3599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="nocturne">
+  <title>Tantra, Devata &amp; Sadhana — Rajarshi Nandy Podcast Archive</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* 1. Nocturne base structure adapted to archival obsidian-forest & bronze palette */
+      --background: #0E1110;
+      --surface-container-low: #121715;
+      --surface-container: #161C19;
+      --surface-container-high: #1D2521;
+      --surface-glass: rgba(14, 17, 16, 0.86);
+      --surface-backdrop: rgba(8, 10, 9, 0.72);
+
+      /* Type */
+      --on-surface: #EAE6DF;
+      --on-surface-variant: #9AA5A0;
+
+      /* Borders & hairlines */
+      --outline: #323D38;
+      --outline-variant: #222926;
+
+      /* Accents */
+      --primary: #C8A96A;
+      --on-primary: #0E1110;
+      --primary-container: rgba(200, 169, 106, 0.12);
+      --on-primary-container: #EAE6DF;
+      --secondary: #7D8B85;
+      --tertiary: #C8A96A;
+      --error: #D97A70;
+      --on-error: #180807;
+
+      /* Semantic & safety badges */
+      --positive: #74A88B;
+      --warning: #DFB366;
+      --warning-bg: rgba(200, 169, 106, 0.11);
+      --warning-border: rgba(200, 169, 106, 0.38);
+      --focus: #C8A96A;
+
+      /* Data series */
+      --data-1: #C8A96A;
+      --data-2: #9AA5A0;
+      --data-3: #74A88B;
+      --data-4: #C78974;
+      --data-context: #3D4A44;
+
+      /* Fonts */
+      --font-headline: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.5rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --hairline-gold: 1px solid var(--warning-border);
+      --panel-highlight: inset 0 1px 0 rgba(234, 230, 223, 0.04);
+      --brass-glow: radial-gradient(circle at 50% 18%, rgba(200, 169, 106, 0.07), transparent 58%);
+      --drawer-shadow: -12px 0 40px rgba(0, 0, 0, 0.55);
+
+      /* Type scale */
+      --display-size: clamp(2.35rem, 1.45rem + 3vw, 3.75rem);
+      --headline-size: clamp(1.65rem, 1.25rem + 1.35vw, 2.35rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.16vw, 1.03rem);
+      --label-size: 0.75rem;
+
+      --heading-tracking: -0.01em;
+      --label-tracking: 0.08em;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 140ms;
+      --dur-short: 240ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
+    body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    /* Sticky glass navigation */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--surface-glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: var(--hairline);
+    }
+
+    .nav-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: var(--space-sm) var(--space-lg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background: transparent;
+      border: none;
+      padding: var(--space-xs) 0;
+      cursor: pointer;
+      text-align: left;
+      min-height: 44px;
+    }
+
+    .brand-title {
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      color: var(--on-surface);
+    }
+
+    .brand-sub {
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--primary);
+      display: block;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      text-decoration: none;
+      transition: color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .nav-link:hover, .nav-link.active {
+      color: var(--primary);
+      background-color: var(--primary-container);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex: 1 1 280px;
+      max-width: 440px;
+      justify-content: flex-end;
+    }
+
+    .search-field-wrap {
+      position: relative;
+      flex: 1 1 auto;
+      min-width: 180px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 0.75rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--on-surface-variant);
+      pointer-events: none;
+      width: 16px;
+      height: 16px;
+    }
+
+    .global-search-input {
+      width: 100%;
+      min-height: 44px;
+      background: var(--surface-container-low);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) 2.5rem var(--space-xs) 2.35rem;
+      font-size: 0.875rem;
+      color: var(--on-surface);
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .global-search-input::placeholder {
+      color: var(--on-surface-variant);
+    }
+
+    .global-search-input:focus {
+      background: var(--surface-container);
+      border-color: var(--primary);
+    }
+
+    .search-clear-btn {
+      position: absolute;
+      right: 0.35rem;
+      top: 50%;
+      transform: translateY(-50%);
+      background: transparent;
+      border: none;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      width: 34px;
+      height: 34px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--rounded);
+    }
+
+    .search-clear-btn.visible { display: inline-flex; }
+    .search-clear-btn:hover { color: var(--on-surface); background: var(--surface-container-high); }
+
+    .btn-ghost {
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      background: transparent;
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      white-space: nowrap;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-ghost:hover {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-primary {
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      background: var(--primary);
+      border: 1px solid var(--primary);
+      border-radius: var(--rounded);
+      color: var(--on-primary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: opacity var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-primary:hover { opacity: 0.9; }
+
+    /* Global Search Dropdown Results Panel */
+    .search-results-panel {
+      display: none;
+      position: fixed;
+      top: 68px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(820px, calc(100vw - 2rem));
+      max-height: 72vh;
+      overflow-y: auto;
+      background: var(--surface-container);
+      border: var(--hairline-gold);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--drawer-shadow);
+      z-index: 50;
+      padding: var(--space-lg);
+    }
+
+    .search-results-panel.open { display: block; }
+
+    .search-results-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+      margin-bottom: var(--space-md);
+    }
+
+    .search-result-item {
+      width: 100%;
+      text-align: left;
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      margin-bottom: var(--space-sm);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .search-result-item:hover {
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+    }
+
+    /* Active Episode Filter Ribbon */
+    .episode-filter-bar {
+      display: none;
+      background: var(--primary-container);
+      border-bottom: var(--hairline-gold);
+      padding: var(--space-sm) var(--space-lg);
+    }
+
+    .episode-filter-bar.active { display: block; }
+
+    .episode-filter-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+
+    /* Main Container */
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-lg);
+      max-width: 1240px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Hero Section */
+    .hero-section {
+      position: relative;
+      padding: var(--space-2xl) var(--space-xl);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      background-color: var(--surface-container-low);
+      background-image: var(--brass-glow);
+      box-shadow: var(--panel-highlight);
+      overflow: hidden;
+    }
+
+    .hero-geometry {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      opacity: 0.045;
+      color: var(--primary);
+    }
+
+    .hero-geometry svg {
+      width: min(680px, 120%);
+      height: auto;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 860px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .hero-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: var(--space-md);
+    }
+
+    .hero-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 500;
+      line-height: 1.06;
+      letter-spacing: var(--heading-tracking);
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface);
+    }
+
+    .hero-title em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--primary);
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1rem, 0.96rem + 0.25vw, 1.125rem);
+      color: var(--on-surface-variant);
+      max-width: 64ch;
+      margin: 0 auto var(--space-xl) auto;
+      line-height: 1.65;
+    }
+
+    /* Archival metrics strip */
+    .archive-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: var(--space-md);
+      margin: 0 auto var(--space-xl) auto;
+      padding: var(--space-md) 0;
+      border-top: var(--hairline);
+      border-bottom: var(--hairline);
+    }
+
+    .stat-item {
+      text-align: center;
+      padding: var(--space-xs) var(--space-sm);
+    }
+
+    .stat-value {
+      font-family: var(--font-headline);
+      font-size: 2rem;
+      font-weight: 500;
+      line-height: 1.1;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    /* Start Here 3-card selector */
+    .start-here-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+      text-align: left;
+    }
+
+    .entry-card {
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      text-align: left;
+      transition: transform var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+
+    .entry-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      background: var(--surface-container-high);
+    }
+
+    .entry-card-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .entry-card-title {
+      font-family: var(--font-headline);
+      font-size: 1.45rem;
+      font-weight: 500;
+      color: var(--on-surface);
+      margin: 0;
+      line-height: 1.18;
+    }
+
+    .entry-card-desc {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    /* Section Header Pattern */
+    .section-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      scroll-margin-top: 84px;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 500;
+      line-height: 1.1;
+      letter-spacing: var(--heading-tracking);
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .section-deck {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    .section-intro {
+      color: var(--on-surface-variant);
+      max-width: 66ch;
+      margin: var(--space-xs) 0 0 0;
+      font-size: 0.95rem;
+    }
+
+    /* Filter Pills */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .filter-pill {
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded-full);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .filter-pill:hover {
+      border-color: var(--primary);
+      color: var(--on-surface);
+    }
+
+    .filter-pill.active {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Safety / Guidance Badge */
+    .safety-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--warning-bg);
+      border: 1px solid var(--warning-border);
+      border-radius: var(--rounded);
+      color: var(--warning);
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      line-height: 1.3;
+    }
+
+    .tag-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.2rem 0.55rem;
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .attribution-note {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      letter-spacing: 0.03em;
+      color: var(--on-surface-variant);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    /* Card Grids */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .concept-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Deity Cards */
+    .deity-card {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+      cursor: pointer;
+      text-align: left;
+      transition: transform var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+
+    .deity-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      background: var(--surface-container-high);
+    }
+
+    .deity-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+
+    .deity-tradition {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+
+    .deity-name {
+      font-family: var(--font-headline);
+      font-size: 1.65rem;
+      font-weight: 500;
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0 0 0;
+    }
+
+    .deity-epithet {
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--on-surface-variant);
+      margin: 0.15rem 0 0 0;
+    }
+
+    .deity-overview {
+      font-size: 0.92rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      line-height: 1.58;
+    }
+
+    .deity-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--hairline);
+    }
+
+    .explore-cue {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    /* Concept Cards */
+    .concept-card {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .concept-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .concept-title {
+      font-family: var(--font-headline);
+      font-size: 1.55rem;
+      font-weight: 500;
+      line-height: 1.18;
+      margin: var(--space-xs) 0 0 0;
+      color: var(--on-surface);
+    }
+
+    .concept-summary {
+      color: var(--on-surface-variant);
+      font-size: 0.94rem;
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    .concept-deep-dive {
+      display: none;
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+      color: var(--on-surface);
+      font-size: 0.93rem;
+      line-height: 1.66;
+    }
+
+    .concept-deep-dive.open {
+      display: block;
+      animation: fadeSlideIn var(--dur-short) var(--ease-out);
+    }
+
+    .concept-deep-dive p { margin: 0 0 var(--space-sm) 0; }
+    .concept-deep-dive ul {
+      margin: var(--space-xs) 0 var(--space-sm) 0;
+      padding-left: 1.25rem;
+      color: var(--on-surface-variant);
+    }
+    .concept-deep-dive li { margin-bottom: var(--space-xs); }
+
+    .pull-quote {
+      margin: var(--space-md) 0;
+      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-container-low);
+      border-left: 2px solid var(--primary);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: 1.18rem;
+      line-height: 1.48;
+      color: var(--on-surface);
+    }
+
+    .pull-quote cite {
+      display: block;
+      margin-top: var(--space-xs);
+      font-family: var(--font-label);
+      font-style: normal;
+      font-size: 0.7rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+
+    .toggle-depth-btn {
+      align-self: flex-start;
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      color: var(--primary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .toggle-depth-btn:hover {
+      background: var(--primary-container);
+      border-color: var(--primary);
+    }
+
+    /* Q&A Accordion */
+    .qa-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .qa-item {
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+    }
+
+    .qa-trigger {
+      width: 100%;
+      min-height: 56px;
+      padding: var(--space-md) var(--space-lg);
+      background: transparent;
+      border: none;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .qa-trigger:hover {
+      background: var(--surface-container-high);
+    }
+
+    .qa-question-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .qa-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .qa-question {
+      font-family: var(--font-headline);
+      font-size: 1.38rem;
+      font-weight: 500;
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .qa-body {
+      display: none;
+      padding: 0 var(--space-lg) var(--space-lg) var(--space-lg);
+      border-top: var(--hairline);
+      color: var(--on-surface-variant);
+      font-size: 0.95rem;
+      line-height: 1.68;
+    }
+
+    .qa-body.open {
+      display: block;
+      animation: fadeSlideIn var(--dur-short) var(--ease-out);
+    }
+
+    .qa-body p { margin: var(--space-md) 0 0 0; color: var(--on-surface); }
+    .qa-body ul { margin: var(--space-sm) 0 0 0; padding-left: 1.25rem; }
+    .qa-body li { margin-bottom: var(--space-xs); }
+
+    /* Glossary Section & Controls */
+    .glossary-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: flex-end;
+      justify-content: space-between;
+    }
+
+    .glossary-input-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-width: min(300px, 100%);
+      flex: 1 1 260px;
+      max-width: 400px;
+    }
+
+    .input-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+
+    .text-input {
+      min-height: 44px;
+      background: var(--surface-container-low);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.92rem;
+      color: var(--on-surface);
+    }
+
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .glossary-card {
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .glossary-term {
+      font-family: var(--font-headline);
+      font-size: 1.4rem;
+      font-weight: 500;
+      color: var(--primary);
+      margin: 0;
+    }
+
+    .glossary-def {
+      font-size: 0.9rem;
+      color: var(--on-surface);
+      margin: 0;
+      line-height: 1.56;
+    }
+
+    /* Episode Timeline */
+    .timeline-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      border-left: var(--hairline-strong);
+      padding-left: var(--space-lg);
+      margin-left: var(--space-sm);
+    }
+
+    .episode-card {
+      position: relative;
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      transition: border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .episode-card.selected {
+      border-color: var(--primary);
+      background: var(--surface-container-high);
+    }
+
+    .episode-dot {
+      position: absolute;
+      left: calc(-1 * var(--space-lg) - 6px);
+      top: 1.65rem;
+      width: 11px;
+      height: 11px;
+      border-radius: var(--rounded-full);
+      background: var(--background);
+      border: 2px solid var(--primary);
+    }
+
+    .episode-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+
+    .episode-title {
+      font-family: var(--font-headline);
+      font-size: 1.5rem;
+      font-weight: 500;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0 0 0;
+      line-height: 1.2;
+    }
+
+    .episode-takeaways {
+      margin: var(--space-xs) 0 0 0;
+      padding-left: 1.2rem;
+      color: var(--on-surface-variant);
+      font-size: 0.91rem;
+    }
+
+    .episode-takeaways li { margin-bottom: var(--space-xs); }
+
+    /* Slide-Over Detail Drawer (Deities & Quick Glossary) */
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: var(--surface-backdrop);
+      backdrop-filter: blur(4px);
+      z-index: 60;
+    }
+
+    .drawer-backdrop.open { display: block; }
+
+    .detail-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(640px, 100vw);
+      background: var(--surface-container-low);
+      border-left: var(--hairline-gold);
+      box-shadow: var(--drawer-shadow);
+      z-index: 70;
+      transform: translateX(100%);
+      transition: transform var(--dur-long) var(--ease-out);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .detail-drawer.open { transform: translateX(0); }
+
+    .drawer-header {
+      padding: var(--space-lg);
+      border-bottom: var(--hairline);
+      background: var(--surface-glass);
+      backdrop-filter: blur(12px);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .drawer-close-btn {
+      min-width: 44px;
+      min-height: 44px;
+      background: var(--surface-container);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .drawer-close-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .drawer-scroll {
+      padding: var(--space-lg);
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .drawer-section {
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+    }
+
+    .drawer-section h4 {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    .drawer-section p, .drawer-section li {
+      font-size: 0.94rem;
+      line-height: 1.65;
+      color: var(--on-surface);
+    }
+
+    .drawer-section ul {
+      margin: 0;
+      padding-left: 1.25rem;
+    }
+
+    /* Empty state */
+    .empty-state {
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      text-align: center;
+      color: var(--on-surface-variant);
+      grid-column: 1 / -1;
+    }
+
+    /* Footer */
+    .archive-footer {
+      border-top: var(--hairline);
+      padding: var(--space-xl) var(--space-lg);
+      max-width: 1240px;
+      margin: var(--space-xl) auto 0 auto;
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-md); gap: var(--space-xl); }
+      .hero-section { padding: var(--space-xl) var(--space-md); }
+      .nav-inner { padding: var(--space-sm) var(--space-md); }
+      .nav-links { order: 3; width: 100%; justify-content: flex-start; overflow-x: auto; flex-wrap: nowrap; }
+      .nav-actions { max-width: 100%; }
+      .timeline-list { padding-left: var(--space-md); margin-left: var(--space-xs); }
+      .episode-dot { left: calc(-1 * var(--space-md) - 6px); }
+      .detail-drawer { width: 100vw; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Glassmorphic Navigation -->
+  <nav class="top-nav" aria-label="Archive Navigation">
+    <div class="nav-inner">
+      <button type="button" class="brand-mark" onclick="scrollToSection('hero')">
+        <span>
+          <span class="brand-title">Tantra, Devata &amp; Sadhana</span>
+          <span class="brand-sub">Rajarshi Nandy · TRS Archive</span>
+        </span>
+      </button>
+
+      <div class="nav-links" role="navigation" aria-label="Sections">
+        <button type="button" class="nav-link" onclick="scrollToSection('deities')">Deities</button>
+        <button type="button" class="nav-link" onclick="scrollToSection('concepts')">Concepts</button>
+        <button type="button" class="nav-link" onclick="scrollToSection('qa')">Q&amp;A</button>
+        <button type="button" class="nav-link" onclick="scrollToSection('glossary')">Glossary</button>
+        <button type="button" class="nav-link" onclick="scrollToSection('episodes')">Episodes</button>
+      </div>
+
+      <div class="nav-actions">
+        <div class="search-field-wrap">
+          <label for="global-search" class="sr-only">Search across deities, concepts, Q&amp;As, quotes, and Sanskrit terms</label>
+          <i data-lucide="search" class="search-icon" aria-hidden="true"></i>
+          <input
+            type="search"
+            id="global-search"
+            class="global-search-input"
+            placeholder="Search deities, terms, quotes…"
+            oninput="handleGlobalSearch(this.value)"
+            onfocus="handleGlobalSearch(this.value)"
+          >
+          <button type="button" id="search-clear-btn" class="search-clear-btn" aria-label="Clear search" onclick="clearGlobalSearch()">
+            <i data-lucide="x" style="width:15px;height:15px;" aria-hidden="true"></i>
+          </button>
+        </div>
+        <button type="button" class="btn-ghost" onclick="openGlossaryDrawer()">
+          <i data-lucide="book-open" style="width:15px;height:15px;" aria-hidden="true"></i>
+          <span>Glossary</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Global Instant Search Results Overlay -->
+  <div id="search-results-panel" class="search-results-panel" role="region" aria-label="Global Search Results">
+    <div class="search-results-header">
+      <span id="search-results-count" class="section-deck" style="margin:0;">0 results</span>
+      <button type="button" class="btn-ghost" style="min-height:36px;padding:0 var(--space-sm);" onclick="closeSearchPanel()">Close</button>
+    </div>
+    <div id="search-results-list"></div>
+  </div>
+
+  <!-- Active Episode Filter Indicator -->
+  <div id="episode-filter-bar" class="episode-filter-bar" role="status">
+    <div class="episode-filter-inner">
+      <span class="attribution-note" style="color:var(--on-surface);">
+        <i data-lucide="filter" style="width:14px;height:14px;color:var(--primary);" aria-hidden="true"></i>
+        <span>Filtering archive by episode: <strong id="active-episode-label" style="color:var(--primary);"></strong></span>
+      </span>
+      <button type="button" class="btn-ghost" style="min-height:36px;" onclick="clearEpisodeFilter()">Show All Episodes</button>
+    </div>
+  </div>
+
+  <main class="page-grid">
+
+    <!-- 1. Atmospheric Hero & Start Here Selector -->
+    <header id="hero" class="hero-section">
+      <div class="hero-geometry" aria-hidden="true">
+        <svg viewBox="0 0 600 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="300" cy="300" r="275" stroke="currentColor" stroke-width="1"/>
+          <circle cx="300" cy="300" r="235" stroke="currentColor" stroke-width="0.75" stroke-dasharray="4 6"/>
+          <circle cx="300" cy="300" r="190" stroke="currentColor" stroke-width="1"/>
+          <polygon points="300,72 497,414 103,414" stroke="currentColor" stroke-width="0.9"/>
+          <polygon points="300,528 497,186 103,186" stroke="currentColor" stroke-width="0.9"/>
+          <polygon points="300,124 452,388 148,388" stroke="currentColor" stroke-width="0.75"/>
+          <polygon points="300,476 452,212 148,212" stroke="currentColor" stroke-width="0.75"/>
+          <circle cx="300" cy="300" r="78" stroke="currentColor" stroke-width="0.75"/>
+          <circle cx="300" cy="300" r="4" fill="currentColor"/>
+        </svg>
+      </div>
+
+      <div class="hero-content">
+        <p class="hero-kicker">Archival Compendium · The Ranveer Show Transcripts</p>
+        <h1 class="hero-title">Teachings on <em>Tantra, Devata &amp; Sadhana</em></h1>
+        <p class="hero-subtitle">
+          A structured, source-grounded archive of Rajarshi Nandy’s discussions with Ranveer Allahbadia on Shakta philosophy, Bhairava and Mahavidya upasana, Vedic vs. Tantric paddhatis, subtle realms, and disciplined spiritual practice. Every entry is attributed directly to the conversation in which it was shared.
+        </p>
+
+        <div class="archive-stats" aria-label="Archive Coverage">
+          <div class="stat-item">
+            <div class="stat-value" id="stat-episodes">15</div>
+            <div class="stat-label">TRS Episodes</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value" id="stat-deities">16</div>
+            <div class="stat-label">Deities &amp; Archetypes</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value" id="stat-concepts">14</div>
+            <div class="stat-label">Core Concepts</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value" id="stat-qa">16</div>
+            <div class="stat-label">Q&amp;As &amp; Myth-Busters</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value" id="stat-glossary">30</div>
+            <div class="stat-label">Sanskrit Terms</div>
+          </div>
+        </div>
+
+        <div class="start-here-grid" aria-label="Start Here Entry Points">
+          <button type="button" class="entry-card" onclick="applyStartHere('beginner')">
+            <span class="entry-card-kicker">
+              <span>01 · Entry Path</span>
+              <i data-lucide="arrow-up-right" style="width:15px;height:15px;" aria-hidden="true"></i>
+            </span>
+            <h2 class="entry-card-title">New to Tantra</h2>
+            <p class="entry-card-desc">Start with the “democracy of choice” in Sanatana Dharma, safe daily Ashtottara Shatanama practices without a Guru, and how Tantra serves as a Kali Yuga method of Devata worship.</p>
+          </button>
+
+          <button type="button" class="entry-card" onclick="applyStartHere('myths')">
+            <span class="entry-card-kicker">
+              <span>02 · Clarifications</span>
+              <i data-lucide="arrow-up-right" style="width:15px;height:15px;" aria-hidden="true"></i>
+            </span>
+            <h2 class="entry-card-title">Misconceptions &amp; Myth-Busting</h2>
+            <p class="entry-card-desc">Separate authentic Shakta and Tantric sadhana from Western “tantric sex” repackaging, black magic (kala jadu), colonial caricatures, and instant-enlightenment claims.</p>
+          </button>
+
+          <button type="button" class="entry-card" onclick="applyStartHere('deep')">
+            <span class="entry-card-kicker">
+              <span>03 · Metaphysics</span>
+              <i data-lucide="arrow-up-right" style="width:15px;height:15px;" aria-hidden="true"></i>
+            </span>
+            <h2 class="entry-card-title">Deep Philosophical Dive</h2>
+            <p class="entry-card-desc">Examine Shiva-Shakti poises, the Three Bodies (Sharira Traya), Kundalini and the Granthis, states beyond Nirvana, and how each Deity reflects cosmic consciousness.</p>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. Interactive Deity & Archetype Explorer -->
+    <section id="deities" class="section-block">
+      <div class="section-header">
+        <div>
+          <p class="section-deck">01 · Interactive Explorer</p>
+          <h2 class="section-title">Deities &amp; Archetypes</h2>
+          <p class="section-intro">Every Deity and cosmic archetype discussed across the transcripts. Select any card to open its full dossier—overview, philosophical deep dive, misconceptions cleared, initiation requirements, and direct quotes.</p>
+        </div>
+      </div>
+
+      <div class="filter-row" id="deity-filters" role="group" aria-label="Filter deities by category">
+        <button type="button" class="filter-pill active" data-cat="All" onclick="setDeityFilter('All', this)">All</button>
+        <button type="button" class="filter-pill" data-cat="Shakti &amp; Mahavidyas" onclick="setDeityFilter('Shakti & Mahavidyas', this)">Shakti &amp; Mahavidyas</button>
+        <button type="button" class="filter-pill" data-cat="Shiva &amp; Bhairava" onclick="setDeityFilter('Shiva & Bhairava', this)">Shiva &amp; Bhairava</button>
+        <button type="button" class="filter-pill" data-cat="Protector &amp; Solar" onclick="setDeityFilter('Protector & Solar', this)">Protector &amp; Solar</button>
+        <button type="button" class="filter-pill" data-cat="Vedic &amp; Avataric" onclick="setDeityFilter('Vedic & Avataric', this)">Vedic &amp; Avataric</button>
+      </div>
+
+      <div id="deity-grid" class="card-grid"></div>
+    </section>
+
+    <!-- 3. Core Concepts & Philosophy Hub -->
+    <section id="concepts" class="section-block">
+      <div class="section-header">
+        <div>
+          <p class="section-deck">02 · Layered Philosophy</p>
+          <h2 class="section-title">Core Concepts &amp; Sadhana Architecture</h2>
+          <p class="section-intro">Toggle between concise summaries and complete transcript-backed deep dives—preserving every analogy, cautionary caveat, and historical anecdote.</p>
+        </div>
+        <button type="button" class="btn-ghost" onclick="toggleAllConcepts()">
+          <i data-lucide="layers" style="width:15px;height:15px;" aria-hidden="true"></i>
+          <span id="toggle-all-concepts-label">Expand All Deep Dives</span>
+        </button>
+      </div>
+
+      <div class="filter-row" id="concept-filters" role="group" aria-label="Filter concepts by theme">
+        <button type="button" class="filter-pill active" data-cat="All" onclick="setConceptFilter('All', this)">All</button>
+        <button type="button" class="filter-pill" data-cat="Sadhana &amp; Upasana" onclick="setConceptFilter('Sadhana & Upasana', this)">Sadhana &amp; Upasana</button>
+        <button type="button" class="filter-pill" data-cat="Mantra &amp; Yantra" onclick="setConceptFilter('Mantra & Yantra', this)">Mantra &amp; Yantra</button>
+        <button type="button" class="filter-pill" data-cat="Cosmology &amp; Energy" onclick="setConceptFilter('Cosmology & Energy', this)">Cosmology &amp; Energy</button>
+        <button type="button" class="filter-pill" data-cat="Karma &amp; Protection" onclick="setConceptFilter('Karma & Protection', this)">Karma &amp; Protection</button>
+        <button type="button" class="filter-pill" data-cat="Householder &amp; Sacred Geography" onclick="setConceptFilter('Householder & Sacred Geography', this)">Householder &amp; Places</button>
+      </div>
+
+      <div id="concept-grid" class="concept-grid"></div>
+    </section>
+
+    <!-- 4. Filterable Q&A & Myth-Buster Index -->
+    <section id="qa" class="section-block">
+      <div class="section-header">
+        <div>
+          <p class="section-deck">03 · Podcast Dialogue Index</p>
+          <h2 class="section-title">Q&amp;A &amp; Myth-Buster Archive</h2>
+          <p class="section-intro">Direct questions posed by Ranveer Allahbadia paired with Rajarshi Nandy’s nuanced, non-dogmatic answers and safety boundaries.</p>
+        </div>
+      </div>
+
+      <div class="filter-row" id="qa-filters" role="group" aria-label="Filter Q&A by topic">
+        <button type="button" class="filter-pill active" data-cat="All" onclick="setQaFilter('All', this)">All</button>
+        <button type="button" class="filter-pill" data-cat="Safety &amp; Myths" onclick="setQaFilter('Safety & Myths', this)">Safety &amp; Myths</button>
+        <button type="button" class="filter-pill" data-cat="Daily Practice" onclick="setQaFilter('Daily Practice', this)">Daily Practice</button>
+        <button type="button" class="filter-pill" data-cat="Deities" onclick="setQaFilter('Deities', this)">Deities</button>
+        <button type="button" class="filter-pill" data-cat="Philosophy" onclick="setQaFilter('Philosophy', this)">Philosophy</button>
+        <button type="button" class="filter-pill" data-cat="Experiences" onclick="setQaFilter('Experiences', this)">Experiences</button>
+      </div>
+
+      <div id="qa-list" class="qa-list"></div>
+    </section>
+
+    <!-- 5. Interactive Sanskrit Glossary -->
+    <section id="glossary" class="section-block">
+      <div class="section-header">
+        <div>
+          <p class="section-deck">04 · Terminology Reference</p>
+          <h2 class="section-title">Sanskrit &amp; Practice Glossary</h2>
+          <p class="section-intro">Every Sanskrit and Tantric term explained in the source transcripts, with plain-English meanings and episode attribution.</p>
+        </div>
+      </div>
+
+      <div class="glossary-controls">
+        <div class="glossary-input-group">
+          <label for="glossary-search" class="input-label">Filter Terms or Meanings</label>
+          <input
+            type="search"
+            id="glossary-search"
+            class="text-input"
+            placeholder="Type e.g. Sankalpa, Nyasa, Avesham…"
+            oninput="filterGlossaryText(this.value)"
+          >
+        </div>
+
+        <div class="filter-row" id="glossary-filters" role="group" aria-label="Filter glossary by category">
+          <button type="button" class="filter-pill active" data-cat="All" onclick="setGlossaryFilter('All', this)">All</button>
+          <button type="button" class="filter-pill" data-cat="Practice &amp; Ritual" onclick="setGlossaryFilter('Practice & Ritual', this)">Practice &amp; Ritual</button>
+          <button type="button" class="filter-pill" data-cat="Philosophy &amp; Tattva" onclick="setGlossaryFilter('Philosophy & Tattva', this)">Philosophy &amp; Tattva</button>
+          <button type="button" class="filter-pill" data-cat="Lineage &amp; Initiation" onclick="setGlossaryFilter('Lineage & Initiation', this)">Lineage &amp; Initiation</button>
+          <button type="button" class="filter-pill" data-cat="Subtle Realms &amp; States" onclick="setGlossaryFilter('Subtle Realms & States', this)">Subtle Realms &amp; States</button>
+        </div>
+      </div>
+
+      <div id="glossary-grid" class="glossary-grid"></div>
+    </section>
+
+    <!-- 6. Episode Archive & Attribution Timeline -->
+    <section id="episodes" class="section-block">
+      <div class="section-header">
+        <div>
+          <p class="section-deck">05 · Source Attribution</p>
+          <h2 class="section-title">Episode Archive &amp; Cross-Filter Timeline</h2>
+          <p class="section-intro">Select any episode below to filter the entire archive (Deities, Concepts, Q&amp;As, and Glossary) to teachings discussed in that specific appearance.</p>
+        </div>
+      </div>
+
+      <div id="episode-timeline" class="timeline-list"></div>
+    </section>
+
+  </main>
+
+  <footer class="archive-footer">
+    <div>
+      <strong style="color:var(--on-surface);font-family:var(--font-headline);font-size:1.1rem;font-weight:500;">Editorial &amp; Source Attribution</strong>
+      <p style="margin:var(--space-xs) 0 0 0;max-width:74ch;">
+        Compiled strictly from 15 English transcript PDFs of Rajarshi Nandy’s podcast conversations on The Ranveer Show (BeerBiceps). Three non-English/font-encoded transcript files in the export lacked readable Unicode text and were omitted to avoid speculation or invented teachings. Nothing herein is medical, psychological, or dogma-prescriptive advice; advanced practices consistently carry Rajarshi Nandy’s caveat regarding Guru diksha and personal readiness.
+      </p>
+    </div>
+    <div style="display:flex;align-items:flex-end;">
+      <button type="button" class="btn-ghost" onclick="scrollToSection('hero')">Back to Top</button>
+    </div>
+  </footer>
+
+  <!-- Slide-Over Detail Drawer (used for Deities and Quick Glossary Drawer) -->
+  <div id="drawer-backdrop" class="drawer-backdrop" onclick="closeDrawer()"></div>
+  <aside id="detail-drawer" class="detail-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div class="drawer-header">
+      <div>
+        <div id="drawer-kicker" class="deity-tradition">Dossier</div>
+        <h3 id="drawer-title" class="deity-name" style="margin-top:0.25rem;">Title</h3>
+        <p id="drawer-subtitle" class="deity-epithet"></p>
+      </div>
+      <button type="button" id="drawer-close-btn" class="drawer-close-btn" aria-label="Close detail panel" onclick="closeDrawer()">
+        <i data-lucide="x" style="width:18px;height:18px;" aria-hidden="true"></i>
+      </button>
+    </div>
+    <div id="drawer-body" class="drawer-scroll"></div>
+  </aside>
+
+  <script>
+    // =========================================================================
+    // DATA: 100% Grounded in the 15 Readable NotebookLM TRS Transcript Sources
+    // =========================================================================
+
+    const EPISODES = [
+      {
+        id: `ep-257`,
+        code: `TRS 257`,
+        title: `Reality Of TANTRA — Basics, Seven Acharas & Initiations`,
+        sourceFile: `Reality Of TANTRA - Rajarshi Nandy Explains The Dark Truths Of Occult The Ranveer Show 257.pdf`,
+        era: `2022 Trilogy · Part I`,
+        themes: [`Tantra Origins`, `Seven Acharas`, `Dakshinachara`, `Nyasa`, `Sankalpa`],
+        takeaways: [
+          `Defines Tantra as a Shiva-given methodology of Devata upasana suited for Kali Yuga, parallel to (not opposed to) the Vedic path.`,
+          `Outlines the graded progression from Vedachara, Vaishnavachara, and Shaivachara into formal Dakshinachara requiring Guru diksha and Nyasa.`,
+          `Shares Rajarshi Nandy’s 40-day Durga Anushthana while commuting by Mumbai local train and warns that Deities are absolute sticklers for truth regarding Sankalpas.`
+        ]
+      },
+      {
+        id: `ep-264`,
+        code: `TRS 264`,
+        title: `DARK TANTRA — Astral Planes, Entities & Divine Possession`,
+        sourceFile: `DARK TANTRA - Demons, Satans, Tantra & Dark Deities Explained By Rajarshi Nandy TRS 264.pdf`,
+        era: `2022 Trilogy · Part II`,
+        themes: [`Sharira Traya`, `Astral Entities`, `Avesham / Bhorha`, `Bhakti`, `Deities vs Angels`],
+        takeaways: [
+          `Explains the three bodies (Sthula, Sukshma, Karana) and stacked subtle realms where both luminous Devatas and harmful entities abide by their own dharma.`,
+          `Interprets the climax of Kantara through Avesham (Bengal: Bhorha)—divine possession by a Kshetrapala or Devata after sattvic discipline.`,
+          `Distinguishes omnipotent Hindu Devatas from culture-bound Western angels and clarifies that Tantra is Shiva-Shakti upasana, never black magic.`
+        ]
+      },
+      {
+        id: `ep-266`,
+        code: `TRS 266`,
+        title: `Encountering A Real Ghost — Entities, Karma & Discipline`,
+        sourceFile: `Encountering A Real Ghost - Tantric Rajarshi Nandy On Demonic Entities, Occult & More TRS 266.pdf`,
+        era: `2022 Trilogy · Part III`,
+        themes: [`Discarnate Entities`, `Ouija Warning`, `Asuras`, `Karmic Payback`, `Guru Lineage`],
+        takeaways: [
+          `Describes ghosts/discarnate beings trapped by unresolved hunger, anger, or lust in the overlapping astral plane—and strongly warns against Ouija boards or spirit-calling out of curiosity.`,
+          `Explains Asuras as high-tier destructive forces that target large-scale positive sadhana or mass-destruction conduits rather than ordinary individuals.`,
+          `Cautions against using mantra upasana to solve others’ illnesses or debts without Guru/Deity sanction due to karmic payback.`
+        ]
+      },
+      {
+        id: `ep-276`,
+        code: `TRS 276`,
+        title: `Tantric Sex In Detail — Panchamakara, Vamachara & Kamadeva`,
+        sourceFile: `Rajarshi Nandy (Tantra Expert) - Explains Tantric Sx In Detail The Ranveer Show 276.pdf`,
+        era: `2022 Extension · Vamachara`,
+        themes: [`Panchamakara`, `Vamachara`, `Brahmacharya`, `Spiritual Digestion`, `Kamadeva`],
+        takeaways: [
+          `Demolishes Western “tantric sex” misconceptions: Tantra is the alphabet and sex is one letter inside advanced Vamachara Panchamakara rituals.`,
+          `Explains how stripping breath/orgasm-retention techniques out of mantra-japa and Devi-puja context flares up lower chakras instead of elevating consciousness.`,
+          `Introduces “spiritual vomiting” (uncontrolled lust or anger when excessive japa outpaces capacity) and recommends balanced discipline over artificial repression of Kamadeva.`
+        ]
+      },
+      {
+        id: `ep-kali`,
+        code: `Kaali Special`,
+        title: `Kaali Maa Special — Shakti, Guru Lineage & Shabar Mantras`,
+        sourceFile: `Kaali Maa Special Rajarshi Nandy on Shakti, Kamakhya Devi, Bhairava TRS.pdf`,
+        era: `2023 Series`,
+        themes: [`Mahakali`, `Tripura Sundari`, `Kamakhya`, `Shabar Mantras`, `Sampradaya`],
+        takeaways: [
+          `Compares Mahakali (Amavasya), Tripura Sundari (Purnima), and Maa Kamakhya (both together), and quotes Sri Aurobindo on Kali as “Mother of the Viras.”`,
+          `Details how to verify a real Guru across three unbroken generations of the same deity sampradaya, and why Shabar mantras activate faster than Sanskrit mantras.`,
+          `Critiques Western academic bias that misreads Tantra as anti-Brahmanical social revolt rather than an authentic sadhana methodology.`
+        ]
+      },
+      {
+        id: `ep-kamakhya-secrets`,
+        code: `Kamakhya Secrets`,
+        title: `Maa Kamakhya’s Secrets — Sadhana, Folk Tantra & Vashikaran`,
+        sourceFile: `Maa Kamakhya’s Secrets Rajarshi Nandy on Tantra, Vashikaran & Divine Power TRS.pdf`,
+        era: `2023 Series`,
+        themes: [`Kamakhya`, `Desha-Kala-Patra`, `Purva Samskara`, `Vashikaran Backlash`, `Folk Tantra`],
+        takeaways: [
+          `Contrasts distant prayer with sadhana (“putting a hand inside a tornado”) aimed at transforming the practitioner into a reflection of the Deity.`,
+          `Explains Desha (place), Kala (tithis such as Amavasya), offerings, and mudras across both classical and deep-forest folk Tantra.`,
+          `Warns that Vashikaran (coercive mantra use) breeds inner conflict in the target and rebounds every bit of negative fallout onto the practitioner.`
+        ]
+      },
+      {
+        id: `ep-shocking`,
+        code: `Devi Part II`,
+        title: `Shocking Truth About Tantra — Pashu Bali, Kumbh Mela & History`,
+        sourceFile: `Shocking Truth About Tantra Animal Sacrifice, Devi Worship & Occult Practices TRS.pdf`,
+        era: `2023 Series`,
+        themes: [`Arthur Avalon`, `Kumbh Mela`, `Pashu Bali`, `Smashana`, `Colonial Bias`],
+        takeaways: [
+          `Credits Arthur Avalon (Sir John Woodroffe), a Purnabhishek-initiated scholar, with defending Tantra’s philosophical foundations against British missionary caricatures.`,
+          `Clarifies that Pashu Bali (animal sacrifice) is a scripturally regulated element of Kaula Tantra under strict time/place rules—and confirms rituals in cremation grounds (smashana), not graveyards.`,
+          `Recounts a personal Kumbh Mela encounter where intuition exposed an occultist attempting to siphon sadhana fruits.`
+        ]
+      },
+      {
+        id: `ep-beginners`,
+        code: `Beginners Guide`,
+        title: `Hinduism For Beginners — Ishta Devata, Chakras & Safe Practice`,
+        sourceFile: `Rajarshi Nandy Special - Hinduism For BEGINNERS Sanatan Tantra & Deity Rituals TRS.pdf`,
+        era: `2023/2024 Series`,
+        themes: [`Democracy of Choice`, `Ashtottara Shatanama`, `Six Chakras`, `Granthis`, `Five Ishwaras`],
+        takeaways: [
+          `Explains Sanatana Dharma’s “democracy of choice” where worship methods match each Devata’s gunas and tattvas.`,
+          `Gives a concrete, Guru-free daily starting practice: clean bathing, one diya, incense, and chanting 108 names (Ashtottara Shatanama) with a fitness check for fierce forms.`,
+          `Describes how Kundalini clears the six chakras like wiping hazy glasses and pierces spine knots including Brahma Granthi (steadiness) and Vishnu Granthi (heart).`
+        ]
+      },
+      {
+        id: `ep-shiva`,
+        code: `Shiva & Mahakal`,
+        title: `Understanding Shiva — Mahakal, Bhairava, Maya & Prayogas`,
+        sourceFile: `Understanding Shiva Rajarshi Nandy Explores Mahakal, Bhairava & Divine Mysticism TRS.pdf`,
+        era: `4-Part Series · Part I`,
+        themes: [`Mahakala`, `Bhairava vs Shiva`, `Maya Redefined`, `Prayogas`, `Playground Analogy`],
+        takeaways: [
+          `Distinguishes Sadashiva (outside cremation grounds), Bhairava (Shiva entering the cremation ground, governing death), Kala Bhairava, and Mahakala (“at the last frontier of imagination”).`,
+          `Redefines Maya positively in Tantra: Shakti constricting herself into tangible form so seekers find the Divine here and now, rather than fleeing the world.`,
+          `Identifies Sex, Money, and Power as the three corrupting forces and draws cross-cultural parallels (Egyptian Anubis as Bhairava).`
+        ]
+      },
+      {
+        id: `ep-bhairava-forms`,
+        code: `Bhairava & Forms`,
+        title: `Bhairava Worship & Shiva’s Many Forms — Truth & Protection`,
+        sourceFile: `Bhairava Worship & Shiva’s Many Forms - Rajarshi Nandy Reveals Ancient Secrets TRS.pdf`,
+        era: `4-Part Series`,
+        themes: [`Bhairava Protection`, `Radical Honesty`, `Snake Symbolism`],
+        takeaways: [
+          `Portrays Bhairava as an uncompromising protector (“the only Deity who can pull you out of a nightclub into a meditation room”) and a God of Truth who instantly detects dishonesty.`,
+          `Advises Bhairava upasakas to sit calmly and confess every flaw openly without pretense.`,
+          `Explains why snakes and serpent beings are drawn to intense spiritual energy around Shiva, Vishnu, and Devi rituals.`
+        ]
+      },
+      {
+        id: `ep-kamakhya-peethas`,
+        code: `Shakti Peethas`,
+        title: `Kamakhya Temple Secrets — Kshetras, 51 Shakti Peethas & 51 Lakh Japa`,
+        sourceFile: `Kamakhya Temple Secrets - Rajarshi Nandy on Bhairava, Shakti Peethas & More TRS.pdf`,
+        era: `5-Part Series · Part II`,
+        themes: [`Kshetra`, `51 Shakti Peethas`, `Ashtami Bhairava Japa`, `Shakta Revival`],
+        takeaways: [
+          `Defines a Kshetra as a living energetic house of a Deity (Kashi, Kamakhya, Ujjain, Vrindavan) and traces the 51 Shakti Peethas.`,
+          `Shares how a small Ashtami Om Bhairavaya Namah practice with prasad left for animals organically scaled in one year to nearly 51 lakh japa.`,
+          `Frames Bhairava worship as the necessary precursor clearing the path for a genuine revival of Agamic Shakta Dharma.`
+        ]
+      },
+      {
+        id: `ep-dattatreya`,
+        code: `Dattatreya & Havan`,
+        title: `Exploring Havan, Japa & Dattatreya — Kavacha & Beyond Nirvana`,
+        sourceFile: `Rajarshi Nandy Special - Exploring Havan, Japa, & The Divine Presence Of Dattatreya TRS.pdf`,
+        era: `5-Part Series`,
+        themes: [`Dattatreya`, `Kavacha Armor`, `Beyond Nirvana`, `Adhyatma vs Ritual`, `Planetary Karma`],
+        takeaways: [
+          `Details Kavachas (protective stotra armors) and long-term Bhairava japa as defense against negative mantra applications (kala jadu).`,
+          `Maps how advanced upasakas beyond Nirvana reflect their specific Deity’s consciousness—static Self (Shiva), cosmic friction (Durga), Divine love (Krishna), or uncontainable source-force (Kali).`,
+          `Clarifies that blind ritual copy-pasting yields minimal fruit without inner adhyatma, and notes even Jupiter can manifest harsh karma if afflicted.`
+        ]
+      },
+      {
+        id: `ep-kartikeya`,
+        code: `Warrior God`,
+        title: `The Warrior God Of India — Kartikeya (Skanda), Shiva & Shakti`,
+        sourceFile: `The Warrior God Of India - Who Is Waking Up NOW..pdf`,
+        era: `2024 Series`,
+        themes: [`Kartikeya / Skanda`, `Guha`, `Shiva-Shakti Polarity`, `Shukla Paksha Shashthi`],
+        takeaways: [
+          `Illustrates Shiva (unmanifest Paramashiva in samadhi) and Shakti (his creative projection into all matter), contrasting Parvati’s demure devotion with Kali’s dynamic outpouring.`,
+          `Profiles Kartikeya/Skanda as Guha (the heart-cave guru of Advaita who instructed Shiva on Pranava) and fierce warrior of logic (khandana) and child protection.`,
+          `Recommends lighting a diya and chanting Skanda’s 108 names on Shukla Paksha Shashthi as a pan-India protective practice.`
+        ]
+      },
+      {
+        id: `ep-astrology`,
+        code: `Jyotisha & Gita`,
+        title: `Can Astrology REALLY Predict Your Future — Grahas, Nodes & Gita`,
+        sourceFile: `Can Astrology REALLY Predict Your Future Rajarshi Nandy Reveals The Secrets TRS.pdf`,
+        era: `2024 Series`,
+        themes: [`Navagrahas`, `Rahu & Ketu`, `Three Karmas`, `Bhagavad Gita Context`],
+        takeaways: [
+          `Defines Grahas in Jyotisha not merely as astronomical bodies but as “graspers of consciousness” transferring qualities across 12 rashis.`,
+          `Explains Rahu (northern lunar node, serpent’s head—increasingly powerful in Kali Yuga) and Ketu (southern node, serpent’s tail) as non-physical mathematical points.`,
+          `Urges intellectual and spiritual maturity when reading the Bhagavad Gita so verses on transcending the Vedas are balanced with shastric discipline.`
+        ]
+      },
+      {
+        id: `ep-mahavidyas`,
+        code: `10 Mahavidyas`,
+        title: `10 Mahavidyas Explained — Worship, Siddhis & Finding a Guru`,
+        sourceFile: `10 MAHAVIDYAS Explained - Worship, Siddhis & Sadhana with Rajarshi Nandy TRS.pdf`,
+        era: `2024 Series Finale`,
+        themes: [`Mahavidyas`, `Nila Saraswati`, `Bagalamukhi`, `Matangi`, `Tripura Sundari`, `Kundalini`],
+        takeaways: [
+          `Profiles Bagalamukhi (stambhana of elements and mind), Matangi (mass persuasion, arts, politics), Nila Saraswati (spontaneous vijnana in cremation grounds), and Shodashi / Tripura Sundari (Sri Vidya & Beauty).`,
+          `Links Mahavidyas to Navagrahas (Kali–Saturn, Tara–Jupiter, Tripura Sundari–Mercury) and distinguishes Kalikula vs. Srikula.`,
+          `Debunks the internet myth that “the Guru appears automatically,” urging seekers to spend a year traveling India to check three generations of lineage.`
+        ]
+      }
+    ];
+
+    const DEITIES = [
+      {
+        id: `bhairava`,
+        name: `Bhairava (Kala Bhairava & Mahakala)`,
+        epithet: `Fierce Protector, Lord of Truth & Cremation Grounds`,
+        category: `Shiva & Bhairava`,
+        guidanceRequired: false,
+        guidanceNote: `Simple Ashtami Om Bhairavaya Namah japa and Ashtottara Shatanama are accessible to beginners; advanced Tantric Bhairava prayogas and Kaula rituals require Guru diksha.`,
+        episodes: [`ep-shiva`, `ep-bhairava-forms`, `ep-kamakhya-peethas`, `ep-dattatreya`, `ep-264`, `ep-257`],
+        overview: `Bhairava is an intense, fierce manifestation of Lord Shiva who removes fear, guards his upasakas relentlessly, and embodies uncompromising truth. Outside the cremation ground Shiva is auspicious Sadashiva; the moment he enters the cremation ground, he becomes Bhairava.`,
+        deepDive: [
+          `According to the Shiva Purana cited by Rajarshi Nandy, there is fundamentally no difference between Shiva and Bhairava—only Shiva’s Maya makes them appear distinct. Kala Bhairava is the primary emanation of Bhairava, while Mahakala represents the highest form of Bhairava, standing "at the last frontier of your imagination."`,
+          `Because Bhairava presides over the cremation ground, he holds authority over death itself—including the manner and timing of passing. Unlike deities who withdraw from impure spaces, Nandy describes Bhairava as the only Deity who will walk into a nightclub, pull a devotee out by the scruff, and sit them down in a meditation room.`,
+          `Bhairava worship serves as the precursor clearing the path before a genuine revival of Agamic Shakta Dharma can arise. Nandy shared how a modest collective Ashtami practice—chanting Om Bhairavaya Namah with one diya and leaving prasad outside for animals—organically scaled to nearly 51 lakh japa within a single year.`
+        ],
+        misconceptions: [
+          `That Bhairava is a separate, lesser, or purely wrathful spirit: he is Shiva himself acting as fearless protector and Kshetrapala.`,
+          `That you can bargain with him using clever words: Bhairava is a God of Truth who detects dishonesty in a second and despises pretense.`
+        ],
+        practicesVsGuru: `Safe without a Guru: Sitting calmly on Ashtami (especially Krishna Paksha Ashtami), lighting one diya, chanting Om Bhairavaya Namah or Bhairava Ashtottara Shatanama, confessing your flaws honestly without pretense, and placing simple food prasad outside for dogs/animals. Long-term Om Bhairavaya Namah japa also acts like spiritual armor (kavacha). Formal Tantric initiation (diksha) is required for advanced mantras, nyasa, and Kaula practices.`,
+        quotes: [
+          {
+            text: `Bhairava is the only Deity who can pull you out of a nightclub and make you sit into a meditation room… only thing is that you cannot lie to him. He is a God of Truth.`,
+            ep: `Bhairava Worship & Shiva’s Many Forms`
+          },
+          {
+            text: `Mahakaal is that being which is at the last frontier of your imagination. And Mahakaal is the highest form of Bhairava.`,
+            ep: `Understanding Shiva`
+          }
+        ]
+      },
+      {
+        id: `maa-kaali`,
+        name: `Maa Kaali`,
+        epithet: `Amavasya Shakti · Mother of the Viras`,
+        category: `Shakti & Mahavidyas`,
+        guidanceRequired: true,
+        guidanceNote: `Requires Guidance / Initiation for Tantric Shakti bija mantras, Dakshinachara nyasa, and Vamachara/Kaula rituals. Everyday 108-name devotion is open if the seeker has heart-strength.`,
+        episodes: [`ep-kali`, `ep-mahavidyas`, `ep-beginners`, `ep-dattatreya`, `ep-kartikeya`, `ep-kamakhya-secrets`],
+        overview: `Mahakali is the supreme primordial Shakti associated with Amavasya (the New Moon) and the head of the Kalikula tradition. Every form of Kali—even her softest—carries an unmistakable spiritual intensity that demands courage of heart.`,
+        deepDive: [
+          `While Parvati represents Shakti as demure and devoted to Shiva, Kali is a fierce, dynamic outpouring from Parvati. In the grand visual theology of Dakshina Kali, she stands atop Mahakala, who rests beyond Sadashiva and a throne borne by five Ishwaras—encoding realities far beyond the five senses into the upasaka’s subconscious.`,
+          `Quoting Sri Aurobindo, Rajarshi Nandy emphasizes that one must be very strong in mind and heart to love Kali, which is why she is revered as the "Mother of the Viras" (spiritual heroes—not necessarily warriors with swords, but those with inner fearlessness). In planetary Jyotisha links, Kali worship helps harmonize and control Saturn (Shani).`,
+          `At the highest state of upasana, a Kali upasaka perceives an unstoppable, uncontainable primal force that is simultaneously the creative womb of all existence. Rare lineages also revere Guhyakali (into which Bharata, Lord Rama’s brother, was traditionally said to be initiated) and Bhadrakali.`
+        ],
+        misconceptions: [
+          `That beginners interested in Kali should immediately buy alcohol or imitate Kaula offerings after reading online: Nandy strictly warns against premature, "creative" imitation.`,
+          `That soft forms of Kali lack intensity: even her gentle forms carry immense transformative force.`
+        ],
+        practicesVsGuru: `Safe without a Guru: Simple sattvic worship on Amavasya or daily—clean clothes, lighting a diya and incense, offering vegetarian bhog and water, and chanting a simple stotra or Kali Ashtottara Shatanama (108 names), provided you honestly assess your inner strength. Requires Guru diksha: Bija mantras of Shakti (which act with lightning speed), Nyasa, and any Vamachara/Kaula ritual.`,
+        quotes: [
+          {
+            text: `Mahakali is Amavasya, Tripura Sundari is Purnima, and Kamakhya is all of these together.`,
+            ep: `Kaali Maa Special`
+          },
+          {
+            text: `You have to be very strong in your mind and heart to love Kali—that is why she was called the Mother of the Viras.`,
+            ep: `Kaali Maa Special`
+          }
+        ]
+      },
+      {
+        id: `maa-kamakhya`,
+        name: `Maa Kamakhya`,
+        epithet: `Sovereign Devi of Nilachal Parvat · Union of Amavasya & Purnima`,
+        category: `Shakti & Mahavidyas`,
+        guidanceRequired: true,
+        guidanceNote: `Requires Guidance / Initiation for Tantric Kamakhya sadhana and Kaula rituals practiced at the Peetha.`,
+        episodes: [`ep-kali`, `ep-kamakhya-secrets`, `ep-kamakhya-peethas`, `ep-shiva`, `ep-257`],
+        overview: `Enshrined on Nilachal Parvat in Assam, Maa Kamakhya is one of the foremost Shakti Peethas and a primary cradle of Eastern Indian Tantra. Spiritually, Rajarshi Nandy describes her as uniting both Amavasya (Mahakali) and Purnima (Tripura Sundari) within one living presence.`,
+        deepDive: [
+          `Nandy characterizes Maa Kamakhya as playful and extraordinarily beautiful, yet capable of swift, formidable wrath. For centuries, Nilachal Parvat inspired both profound reverence and awe because of the sheer concentration of subtle power anchored in that Kshetra.`,
+          `Highlighting historical memory of the Peetha’s protective power, Nandy recounts Mughal chronicles noting that Emperor Aurangzeb could not muster an army to attack Kamrup/Kamakhya because an earlier invading force of one lakh soldiers vanished in the forests approaching the region.`,
+          `The Kamakhya Tantra also preserves the classic dialogue between Bhairava and Bhairavi (Shiva and Parvati), where Shiva declares that he created the six classical Darshanas for philosophers to debate, while Tantra is the direct path of sadhana to merge with the Deity.`
+        ],
+        misconceptions: [
+          `That Kamakhya is a place of mere superstition or black magic: it is one of India’s premier ancient Shakti Peethas and a pillar of authentic Shakta sadhana.`
+        ],
+        practicesVsGuru: `Visiting the Kshetra with reverence and sincere bhakti is open to all. Formal Tantric sadhana, Kaula offerings, and mantra initiation connected to Kamakhya require an authentic Guru within an unbroken sampradaya (Nandy notes one of his own three gurus is in Kamakhya).`,
+        quotes: [
+          {
+            text: `She is beautiful, she is playful, at the same time she can be very angry also. She is a different type of a deity.`,
+            ep: `Understanding Shiva`
+          }
+        ]
+      },
+      {
+        id: `tripura-sundari`,
+        name: `Shodashi / Tripura Sundari`,
+        epithet: `Parashakti · Sovereign of Sri Vidya & Purnima`,
+        category: `Shakti & Mahavidyas`,
+        guidanceRequired: true,
+        guidanceNote: `Requires Guidance / Initiation: Sri Vidya mantras evolve progressively through formal diksha stages under a sampradaya Guru.`,
+        episodes: [`ep-mahavidyas`, `ep-kali`, `ep-beginners`],
+        overview: `Revered as the third major Mahavidya and the central Deity of the Srikula tradition (Sri Vidya), Shodashi—a sixteen-year-old maiden in the prime of youth—embodies supreme beauty across all three worlds and Purnima (Full Moon) fullness.`,
+        deepDive: [
+          `Worshipped through the sacred Sri Yantra, Tripura Sundari is complete Parashakti. Praying to her refines the practitioner toward spiritual beauty. Her full independent school of Tantric upasana (Sri Vidya) thrives especially across South India and parts of North India.`,
+          `As a seeker advances through initiations (diksha), the form and mantras evolve—beginning from Bala Tripura Sundari (young girl form) to Lalita Maha Tripura Sundari, depicted atop a throne upheld by the five Ishwaras (Brahma, Vishnu, Rudra, Ishwara, Sadashiva). In planetary correlations, she is linked to Mercury.`,
+          `Sri Vidya demonstrates Tantra’s methodological range: practiced via Samayachara (purely internalized meditation), Dakshinachara (mantra, yantra, and tantra with strictly sattvic ingredients), and Vamachara/Kaulachara (where ritual meat/alcohol offerings occur in specific traditional seats like Kamakhya).`
+        ],
+        misconceptions: [
+          `That Sri Vidya means only external ritual or only mental meditation: it encompasses Samayachara, Dakshinachara, and Kaulachara depending on lineage.`,
+          `That easy modern initiation into Sri Vidya guarantees attainment: Nandy notes many hold Sri Vidya initiations today without doing the steady sadhana required to awaken the current.`
+        ],
+        practicesVsGuru: `Requires formal Guru diksha in an authentic Sri Vidya sampradaya, checking three unbroken generations of gurus (many genuine Sri Vidya lineages exist across South India and Banaras).`,
+        quotes: [
+          {
+            text: `Tripura Sundari as a name signifies she is the most beautiful deity form in all the three worlds… if you pray to her, an outcome is that you become spiritually beautiful.`,
+            ep: `10 Mahavidyas Explained`
+          }
+        ]
+      },
+      {
+        id: `tara-nila-saraswati`,
+        name: `Maa Tara & Nila Saraswati`,
+        epithet: `Three Forms of Tara · Cremation-Ground Source of Vijnana`,
+        category: `Shakti & Mahavidyas`,
+        guidanceRequired: true,
+        guidanceNote: `Requires Guidance / Initiation: Mahavidya and Tara mantras act powerfully and require lineage initiation and inner fitness.`,
+        episodes: [`ep-mahavidyas`, `ep-beginners`, `ep-kali`],
+        overview: `Maa Tara is one of the foremost Mahavidyas, linked to Jupiter in Jyotisha and manifesting in three primary forms—Ugra Tara, Saraswati (Ekajata), and Nila Saraswati. Nila Saraswati sits in the cremation ground and bestows spontaneous, revelatory wisdom beyond bookish intellect.`,
+        deepDive: [
+          `Rajarshi Nandy draws a sharp psychological and spiritual distinction between the knowledge granted by Matangi and that of Nila Saraswati. Whereas Matangi grants verbal proficiency—quoting ten references effortlessly and shifting languages—Nila Saraswati grants spontaneous knowledge beyond ordinary jnana, known as vijnana.`,
+          `In Tantric lore cited by Nandy, even Lord Rama was traditionally believed to have been initiated into a Tara mantra by Rishi Vashishtha—illustrating how Shaktas revere Vaishnava avatars while seeing Tantra as woven through all sacred history.`
+        ],
+        misconceptions: [
+          `That Nila Saraswati is identical to gentle Saraswati: she is a fierce Tantric form linked to Tara and the cremation ground, granting direct vijnana rather than scholarly memorization.`
+        ],
+        practicesVsGuru: `While simple Ashtottara Shatanama (108 names) of Tara is mentioned among general devata names, Nandy cautions that Mahavidya practices require inner strength/fitness and formal Guru diksha for mantra sadhana.`,
+        quotes: [
+          {
+            text: `Nila Saraswati blesses you with a very spontaneous knowledge that comes beyond jnana—that is vijnana. She is a deity who sits in the cremation ground.`,
+            ep: `10 Mahavidyas Explained`
+          }
+        ]
+      },
+      {
+        id: `bagalamukhi`,
+        name: `Bagalamukhi Devi`,
+        epithet: `Mahavidya of Stambhana · Mistress of Stillness & Control`,
+        category: `Shakti & Mahavidyas`,
+        guidanceRequired: true,
+        guidanceNote: `Requires Guidance / Initiation: Widely worshipped across India, yet her Mahavidya sadhana involves potent stambhana shakti requiring Guru supervision.`,
+        episodes: [`ep-mahavidyas`, `ep-kali`],
+        overview: `One of the most widely worshipped Mahavidyas across India, Bagalamukhi Devi embodies the power of stambhana—the ability to arrest, pause, and immobilize natural forces, speech, opposition, and even the restless human mind.`,
+        deepDive: [
+          `Rajarshi Nandy explains that Bagalamukhi’s signature siddhi is stambhana: stopping moving elements dead in their tracks, and equally bringing the turbulent mind to absolute stillness.`,
+          `In traditional Shakta understanding cited by Nandy, Dattatreya Bhagavan possessed absolute mastery over Bagalamukhi vidya, enabling him to govern and stabilize any force across any realm.`
+        ],
+        misconceptions: [
+          `That Bagalamukhi worship is merely for defeating human rivals or court cases: its deepest spiritual power is stopping the fluctuations of one’s own mind.`
+        ],
+        practicesVsGuru: `Requires Guidance / Initiation from a qualified Tantric Guru due to the intense nature of Mahavidya mantras and stambhana prayogas.`,
+        quotes: [
+          {
+            text: `Attain the ability to do stambhana of natural elements—just pause it, stop it dead in its tracks. And it can stop your mind also, by the way.`,
+            ep: `10 Mahavidyas Explained`
+          }
+        ]
+      },
+      {
+        id: `matangi`,
+        name: `Matangi Devi`,
+        epithet: `Tantric Saraswati · Patron of Eloquence, Arts & Mass Resonance`,
+        category: `Shakti & Mahavidyas`,
+        guidanceRequired: true,
+        guidanceNote: `Requires Guidance / Initiation: Multiple distinct forms of Matangi exist; formal Tantric Matangi upasana requires a Guru.`,
+        episodes: [`ep-mahavidyas`],
+        overview: `Matangi is a Tantric Mahavidya associated with speech, music, art, and compelling public magnetism. Her blessings infuse a speaker, musician, or leader’s output with mesmerizing authority that wins hearts across large crowds.`,
+        deepDive: [
+          `Rajarshi Nandy explains that Matangi upasana is remarkably popular among politicians, public speakers, and artists who must win mass acceptance and votes. She bestows extraordinary verbal proficiency—allowing a speaker to weave quotes, shift seamlessly across languages, and hold audiences spellbound.`,
+          `Multiple forms of Matangi exist within Tantra, and Nandy casually remarks that eloquent public figures (like poet-speaker Kumar Vishwas) exhibit the kind of mesmerizing verbal grace characteristic of Matangi’s blessing.`
+        ],
+        misconceptions: [
+          `That Matangi gives the same detached, cremation-ground vijnana as Nila Saraswati: Matangi excels in earthly proficiency, artistic magnetism, and mass persuasion.`
+        ],
+        practicesVsGuru: `Requires Guidance / Initiation from a Tantric Guru who can distinguish among Matangi’s multiple forms and match the correct mantra.`,
+        quotes: [
+          {
+            text: `For politicians, a mass speaker, musicians, or an artist… Matangi’s blessing helps make sure whatever is spoken or done is mass accepted and loved by people.`,
+            ep: `10 Mahavidyas Explained`
+          }
+        ]
+      },
+      {
+        id: `maa-durga`,
+        name: `Maa Durga`,
+        epithet: `Warrior Goddess of Cosmic Friction · Sovereign of Lions & Dharma`,
+        category: `Shakti & Mahavidyas`,
+        guidanceRequired: false,
+        guidanceNote: `Devotional worship, Chandi/Durga stotras, and sattvic anushthana are open to sincere devotees; formal Tantric bijas require diksha.`,
+        episodes: [`ep-257`, `ep-dattatreya`, `ep-kali`, `ep-mahavidyas`],
+        overview: `Maa Durga represents dynamic Shakti engaged in cosmic battle against negative forces, embodying strength, protection, and Dharma. Rajarshi Nandy’s own pivotal 40-day Anushthana—performed while commuting on Mumbai trains—was dedicated to Bhagavati Durga.`,
+        deepDive: [
+          `At the highest state of realization, a Durga upasaka perceives the meaning encoded in her battle iconography: from the smallest biological cell to the largest star, creation unfolds through continuous cosmic "friction," and within that relentless friction lies profound divine beauty.`,
+          `Nandy notes that the animal realm connects mysteriously to the realm of Deities—explaining why lions and tigers attend Maa Durga, manifesting her energy physically. Historically, dharmic rulers such as Chhatrapati Shivaji Maharaj drew strength from Devi upasana, famously receiving his sword from the Goddess.`,
+          `In Reality of Tantra (TRS 257), Nandy shares how he undertook a strict 40-day Sankalpa (Anushthana) to Maa Durga for guidance on his next spiritual step while holding a corporate job in Hiranandani, Mumbai.`
+        ],
+        misconceptions: [
+          `That Devi worship is merely soft Puranic ritual: Nandy emphasizes approaching Shakta Devi upasana with true Agamic seriousness and keeping every Sankalpa made to her.`
+        ],
+        practicesVsGuru: `Sattvic worship, Chandi/Durga stotras, and heartfelt sincere prayers (with strict honesty around any Sankalpa made) are open without a Guru; formal Tantric initiation is needed for Tantric bija mantras.`,
+        quotes: [
+          {
+            text: `If you are a Maa Durga upasaka and reach that state, you will see that from the smallest cell to the largest star there is a friction going on, and through this friction everything has been created.`,
+            ep: `Exploring Havan, Japa & Dattatreya`
+          }
+        ]
+      },
+      {
+        id: `shiva`,
+        name: `Lord Shiva (Sadashiva & Paramashiva)`,
+        epithet: `The Adi Guru · Static Transcendental Consciousness`,
+        category: `Shiva & Bhairava`,
+        guidanceRequired: false,
+        guidanceNote: `Simple Panchakshari/Shiva namas, abhishekam, and bilva patra offerings are open to all; Shiva is subtle and transcendental, while formal Tantric paddhatis need guidance.`,
+        episodes: [`ep-shiva`, `ep-kartikeya`, `ep-257`, `ep-276`, `ep-dattatreya`, `ep-beginners`],
+        overview: `Shiva is the static, transcendental consciousness (Paramashiva / Parashiva) beyond creation—and the Adi Guru, the sole being in the universe who has no guru because he is the source of all Tantras and Agamas.`,
+        deepDive: [
+          `In his peaceful family aspect outside the cremation ground (Somaskanda, with Parvati, Ganesha, and Kartikeya), he is Sadashiva—the most auspicious. In his ultimate poise (Paramashiva), he rests in deep samadhi, completely unconcerned with creation until his own creative projection, Shakti, manifests the cosmos.`,
+          `Because Shiva is so vast and subtle, accessing his energy directly is relatively difficult compared to earthly manifestations like Bhairava or Kartikeya—unless one carries strong purva samskara. Yet he alone can effortlessly lift a mind beyond Kamadeva (lust) and grant the static Capital-S Self realization.`,
+          `Shiva is the original revealer of the Tantras to the Rishis, declaring that in Kali Yuga the Tantric and Agamic methods are the swiftest bridge to the Divine.`
+        ],
+        misconceptions: [
+          `That Shiva and Bhairava are rival deities: they are two poises of the same Supreme Reality.`
+        ],
+        practicesVsGuru: `Safe without a Guru: Traditional abhishekam of the Shivalingam with bilva patra, chanting Shiva’s 108/1000 names, and simple bhakti. Nandy notes Shiva/Krishna mantras can even begin with verbal upadesha rather than mandatory abhisheka diksha, unlike Shakti bija mantras.`,
+        quotes: [
+          {
+            text: `In the universe there is only one being that has no guru, and that is Shiva. He is the Adi Guru.`,
+            ep: `Reality Of Tantra (TRS 257)`
+          }
+        ]
+      },
+      {
+        id: `kartikeya`,
+        name: `Lord Kartikeya (Skanda / Guha)`,
+        epithet: `The Warrior God & Heart-Cave Guru of Advaita`,
+        category: `Protector & Solar`,
+        guidanceRequired: false,
+        guidanceNote: `Shukla Paksha Shashthi diya lighting and Skanda Ashtottara Shatanama (108 names) are explicitly shared for everyday seekers without a Guru.`,
+        episodes: [`ep-kartikeya`],
+        overview: `Born purely of Shiva’s concentrated Purusha energy, Kartikeya (Skanda) holds two luminous roles: as Guha, the silent cave-dweller within the human heart who realized Advaita so deeply he instructed Shiva himself on Om; and as the invincible warrior holding the Vel.`,
+        deepDive: [
+          `When seated in samadhi inside the cave of the heart, he is Guha—master of supreme non-dual wisdom. When he picks up his Vel (spear), he becomes the warrior par excellence who destroys Asuras. He is also a master of logic who grants razor-sharp intellect capable of deconstructing any flawed argument (khandana).`,
+          `Unlike transcendental Paramashiva, Kartikeya—much like Bhairava—is closely connected to the Earth and readily accessible to ordinary seekers. He is an exceptional protector of children and has been kept alive across centuries through deep Tamil bhakti.`,
+          `Rajarshi Nandy predicts that as the world enters turbulent times ahead, Skanda will reawaken alongside Bhairava and fierce Devis as a pan-India primary Deity giving seekers inner strength and courage.`
+        ],
+        misconceptions: [
+          `That Kartikeya is solely a regional South Indian deity or purely a martial figure: he is equally the supreme Advaitic Guru (Guha) and a coming pan-India spiritual force.`
+        ],
+        practicesVsGuru: `Safe without a Guru: On Shukla Paksha Shashthi (the 6th lunar day of the bright waxing fortnight, found in any Panchang), light at least one diya before an image of Skanda and chant the Skanda Ashtottara Shatanama (108 names).`,
+        quotes: [
+          {
+            text: `When he holds the Vel, that is when he goes out and fights. So either he is a Guru sitting in the depth of the heart when he becomes Guha, or he is the warrior par excellence.`,
+            ep: `The Warrior God Of India`
+          }
+        ]
+      },
+      {
+        id: `dattatreya`,
+        name: `Lord Dattatreya`,
+        epithet: `Supreme Master of Yoga & Bagalamukhi Vidya`,
+        category: `Vedic & Avataric`,
+        guidanceRequired: true,
+        guidanceNote: `Traditional Dattatreya tantric and avadhuta sadhanas require lineage guidance; general devotion is open.`,
+        episodes: [`ep-dattatreya`, `ep-kali`],
+        overview: `Revered deeply across Maharashtra and Kashmir Shaiva-Shakta streams, Lord Dattatreya is an integrated spiritual master whose iconography mirrors the yogic-tantric synthesis and who commands absolute mastery over Bagalamukhi vidya.`,
+        deepDive: [
+          `Ranveer and Rajarshi Nandy discuss Dattatreya’s striking visual kinship with certain Kashmir forms of Bhairava (such as Trishanku/tri-faceted resonance). In Shakta memory, Dattatreya Bhagavan mastered Bagalamukhi—one of the ten Mahavidyas—giving him sovereign control across all realms.`,
+          `Nandy uses Dattatreya’s episode to clarify the absolute limit of human upasana: even if one meditates intensely, a human body cannot contain 100% of a Deity’s cosmic power without perishing—the goal is transformation and reflection, not megalomania.`
+        ],
+        misconceptions: [
+          `That Dattatreya stands outside Tantra: Shakta lineages revere him as a peerless adept of Mahavidya mastery.`
+        ],
+        practicesVsGuru: `General remembrance and stotras are open; formal Tantric mantras and Bagalamukhi-linked sadhana require Guru diksha.`,
+        quotes: [
+          {
+            text: `Dattatreya Bhagavan had absolute mastery over Bagalamukhi vidya, one of the Mahavidyas, so with that he has the power to control anything in any realm.`,
+            ep: `Kaali Maa Special`
+          }
+        ]
+      },
+      {
+        id: `ganapati`,
+        name: `Ganapati (Lord Ganesha)`,
+        epithet: `First Threshold · From Household Puja to Tantric Shadakshari`,
+        category: `Vedic & Avataric`,
+        guidanceRequired: false,
+        guidanceNote: `Ganapati Ashtottara Shatanama (108 names) and Sahasranama are safe for beginners without a Guru; Tantric Shadakshari 6-lakh japa and homa require guidance.`,
+        episodes: [`ep-beginners`, `ep-257`],
+        overview: `While 99% of households worship Ganapati through familiar Vedic/Puranic pandit rituals, every Hindu Deity—including Ganapati—possesses a potent Tantric dimension capable of generating tremendous energetic transformation.`,
+        deepDive: [
+          `In the Tantric texts referenced by Nandy, the six-syllable (Shadakshari) mantra of Ganapati instructs the sadhaka to visualize Ganapati not mildly, but like a wild elephant in musth (intense, unstoppable vitality), backed by a strict Sankalpa of six lakh japa and fire rituals (homa).`,
+          `For absolute beginners without a Guru, however, Ganapati is one of the safest, most accessible gateways into daily spiritual discipline.`
+        ],
+        misconceptions: [
+          `That Ganapati is only a "starter" Puranic deity with no Tantric depth: Tantric Ganapati sadhanas are extraordinarily powerful and demanding.`
+        ],
+        practicesVsGuru: `Safe without a Guru: Bathe cleanly, wear clean clothes, sit in one fixed place, light one diya and fragrant agarbatti, and chant Ganapati Ashtottara Shatanama (108 names) 5 or 7 times daily for several months without breaking the pattern. Requires Guru guidance: Tantric Shadakshari Sankalpa (6 lakh japa) and homa.`,
+        quotes: [
+          {
+            text: `Each of these—Ganpati, Hanuman, Krishna—just like any other Hindu deity, has a form of Tantric practice associated with it.`,
+            ep: `Hinduism For Beginners`
+          }
+        ]
+      },
+      {
+        id: `krishna-rama`,
+        name: `Lord Krishna & Lord Rama`,
+        epithet: `Purushottama · Divine Love, Vishvarupa & Tantric Lineage`,
+        category: `Vedic & Avataric`,
+        guidanceRequired: false,
+        guidanceNote: `Bhakti, 108/1000 names, and verbal upadesha mantras are open without mandatory abhisheka; specialized Tantric weapon/form mantras require lineage.`,
+        episodes: [`ep-257`, `ep-dattatreya`, `ep-kali`, `ep-kamakhya-secrets`, `ep-astrology`],
+        overview: `Though revered primarily as Vaishnava avatars, Lord Krishna and Lord Rama are honored deeply in Shakta Tantra—possessing their own Tantric mantras and manifesting the supreme Purushottama consciousness of Divine Love.`,
+        deepDive: [
+          `Rajarshi Nandy shares a deeply personal experience from Reality of Tantra (TRS 257): through his reverence for Sri Aurobindo as a portal, he experienced profound encounters with Krishna, realizing the Bhagavad Gita’s Vishvarupa (Chapters 10–11) where all intellectual concepts wash away into pure bhakti.`,
+          `At the highest state of upasana, a Krishna upasaka perceives the entire cosmos as an expansion of Divine Love. Even Krishna, Nandy points out, studied the Vedas and 64 kalas under human gurus in Ujjain—proving the universality of the Guru-disciple law.`,
+          `In Shakta lore, Lord Rama was initiated into Tara Mantra by Rishi Vashishtha and his brother Bharata into Guhyakali; furthermore, specific Tantric mantras exist even for Rama’s and Krishna’s sacred weapons.`
+        ],
+        misconceptions: [
+          `That Shaktas do not revere Rama or Krishna: authentic Shaktas worship all Devatas and Rishis without sectarian hostility.`,
+          `That great Gods like Krishna come instantaneously for lazy seekers: high realizations require years of honest discipline.`
+        ],
+        practicesVsGuru: `Safe without a Guru: Bhakti, Gita study with humility, chanting Krishna/Rama 108 names, or simple nama japa (verbal upadesha is sufficient for Krishna/Shiva mantras, unlike Shakti bija mantras).`,
+        quotes: [
+          {
+            text: `If you are a Krishna upasaka, you may see that everything is an expansion of Divine Love… Sri Aurobindo is the portal for me for Krishna.`,
+            ep: `Exploring Havan, Japa & Dattatreya / Reality Of Tantra`
+          }
+        ]
+      },
+      {
+        id: `saraswati`,
+        name: `Saraswati Maa`,
+        epithet: `Royal Deity of Wisdom & Leadership`,
+        category: `Vedic & Avataric`,
+        guidanceRequired: false,
+        guidanceNote: `Everyday Saraswati mantra/stotras are benign and open; Nandy himself recites a Saraswati mantra silently before every podcast shoot.`,
+        episodes: [`ep-mahavidyas`, `ep-beginners`],
+        overview: `Far beyond a mild patron of schoolbooks, Rajarshi Nandy describes Saraswati Maa as a "royal Deity" whose blessing turns an individual into a true leader, while also having a distinct Tantric counterpart in Nila Saraswati.`,
+        deepDive: [
+          `At the opening of the 10 Mahavidyas episode, Ranveer mentions reciting a Saraswati mantra before every shoot, prompting Nandy to note that every Deity in Sanatana Dharma has a Tantric version attached to them—and that Saraswati’s grace confers leadership alongside wisdom.`,
+          `For seekers wishing to cultivate clarity and wisdom, one may worship classical Saraswati or, through Tantric paddhati, approach Nila Saraswati.`
+        ],
+        misconceptions: [
+          `That Saraswati only grants academic grades: she is a royal Deity capable of shaping visionary leadership.`
+        ],
+        practicesVsGuru: `Traditional Saraswati prayers and mantras before study or speech are completely open; Tantric Nila Saraswati paddhatis require initiation.`,
+        quotes: [
+          {
+            text: `Saraswati Maa as well—she is a royal Deity, so if she blesses somebody, that individual will become a leader.`,
+            ep: `10 Mahavidyas Explained`
+          }
+        ]
+      },
+      {
+        id: `khandoba-revanta`,
+        name: `Lord Khandoba & Revanta`,
+        epithet: `Solar Forms of Bhairava & Protector of Travelers`,
+        category: `Protector & Solar`,
+        guidanceRequired: false,
+        guidanceNote: `Worshipped widely as regional/kuladevata traditions with customary turmeric (haldi) offerings and reverence.`,
+        episodes: [`ep-mahavidyas`],
+        overview: `During an iconography review in the Mahavidyas episode, Rajarshi Nandy illuminates two solar protector Deities: Lord Khandoba (Martand Bhairava), a fierce Maharashtrian kuladevata, and Revanta, an ancient horseback solar deity of hilly regions.`,
+        deepDive: [
+          `Khandoba is also regarded as Martand Bhairava—Martand meaning the Sun. Nandy explains that the custom of offering haldi (turmeric) in Khandoba temples directly connects to solar energy. Aggressive and fiercely protective, Khandoba draws widespread devotion across Maharashtra for tangible blessings.`,
+          `Examining a moustached horseback figure, Nandy also introduces Revanta—a once-prominent solar deity in India depicted riding a horse and bearing a sword in hilly terrain, invoked to remove negativities and protect travelers.`
+        ],
+        misconceptions: [
+          `That folk or regional kuladevatas like Khandoba are detached from classical Tantra: Khandoba embodies Martand Bhairava, the solar aspect of Bhairava.`
+        ],
+        practicesVsGuru: `Traditional kuladevata reverence and customary haldi offerings follow established regional/family customs.`,
+        quotes: [
+          {
+            text: `Haldi is specifically a thing that connects to the solar energy… Lord Khandoba is also regarded as Martand Bhairava.`,
+            ep: `10 Mahavidyas Explained`
+          }
+        ]
+      },
+      {
+        id: `shanidev-grahas`,
+        name: `Shanidev & The Navagrahas`,
+        epithet: `Graspers of Consciousness · Karmic Regulators`,
+        category: `Protector & Solar`,
+        guidanceRequired: true,
+        guidanceNote: `Remedial Tantric pujas for afflicted planets (such as Shani) require knowledgeable guidance; general Mahavidya/Deity bhakti naturally harmonizes planetary karma.`,
+        episodes: [`ep-astrology`, `ep-dattatreya`, `ep-mahavidyas`],
+        overview: `In Jyotisha, the nine Grahas—Sun, Moon, Mercury, Venus, Jupiter, Saturn, Mars, plus the lunar nodes Rahu and Ketu—are literally "graspers of consciousness" that transfer energetic tendencies into human life.`,
+        deepDive: [
+          `Rajarshi Nandy clarifies that Grahas are not merely physical astronomical planets (hence the Sun and shadow nodes Rahu/Ketu are counted). Rahu (northern node, serpent’s head) and Ketu (southern node, serpent’s tail) lack physical mass yet exert immense karmic force—with Rahu growing stronger as Kali Yuga advances.`,
+          `If Shanidev (Saturn) is poorly placed in a horoscope, he can trigger severe hardship, for which specific Tantric pujas exist. Surprisingly, Nandy warns that even Jupiter—often assumed purely benevolent—can act negatively, triggering blood sugar, hormonal, liver, or financial problems.`,
+          `Connecting Jyotisha back to the Mahavidyas, Nandy notes that each Mahavidya links to specific Grahas: Kali worship helps steady Saturn, Tara links to Jupiter, and Shodashi/Tripura Sundari links to Mercury.`
+        ],
+        misconceptions: [
+          `That Jupiter is always positive and Saturn always bad: either graha can manifest challenges depending on placement and karma.`,
+          `That astrology replaces sadhana: when your grahas are favorable, life runs smoothly until they shift—only spiritual grounding endures.`
+        ],
+        practicesVsGuru: `Specific Tantric Graha/Shani pujas require qualified guidance; steady upasana of your Ishta Devata helps navigate planetary periods.`,
+        quotes: [
+          {
+            text: `Grahas are basically graspers of consciousness… Rahu and Ketu are like the head and tail of a serpent, and Rahu is one of the most powerful grahas in this age.`,
+            ep: `Can Astrology REALLY Predict Your Future`
+          }
+        ]
+      }
+    ];
+
+    const CONCEPTS = [
+      {
+        id: `what-is-tantra`,
+        title: `What Tantra Actually Is (The Kali Yuga Path & Sword Analogy)`,
+        category: `Sadhana & Upasana`,
+        guidanceRequired: false,
+        episodes: [`ep-257`, `ep-beginners`, `ep-shiva`, `ep-kali`],
+        summary: `Tantra is not black magic or sexual self-help—it is a specialized methodology of Devata worship (Shiva-Shakti upasana) given by Lord Shiva specifically as the fastest, most effective path in Kali Yuga.`,
+        deepDiveHtml: `
+          <p>As discussed by Rajarshi Nandy in <strong>Reality Of Tantra (TRS 257)</strong> and <strong>Hinduism For Beginners</strong>, Sanatana Dharma contains two parallel, non-conflicting streams: the <em>Vedic/Puranic</em> methodology (suited to Satya Yuga when corruption was minimal, practiced today by ~99% of Hindus in standard home pujas) and the <em>Tantric/Agamic</em> methodology revealed by Lord Shiva.</p>
+          <p>Lord Shiva explicitly states in the Tantras that as Kali Yuga advances—bringing physical, moral, and sensory/sound corruption—Vedic methods recede while Tantra and Agamas emerge as both the easiest and fastest way to connect with the exact same Devatas. Historically, major formal streams developed in <strong>Kashmir</strong> and <strong>Eastern India around Kamakhya</strong>, with earlier parallels in the Atharvaveda.</p>
+          <ul>
+            <li><strong>The Sword Analogy:</strong> Tantra is like a sharp sword—you can use it to chop vegetables or to kill. The technique accelerates intention to perfection; moral responsibility rests entirely with the practitioner’s intent. 99% of authentic Tantrics have zero interest in petty black magic (<em>jadu tona</em>).</li>
+            <li><strong>Refuting Western Bias:</strong> In <em>Kaali Maa Special</em>, Nandy notes that Western scholars often misread Tantra as a "revolt against Brahmanism." While Vedic and Tantric rules differ (e.g., sanctified alcohol is strictly forbidden in Vedic rites yet offered with mantras in Kaula Tantra), Tantra never began as a social revolution—it is strictly a spiritual technology for approaching the Divine.</li>
+          </ul>
+          <blockquote class="pull-quote">
+            “Tantra is like you are taking a car and going on that same road where most other people are walking.”
+            <cite>Rajarshi Nandy · Tantric Sex In Detail (TRS 276)</cite>
+          </blockquote>
+        `
+      },
+      {
+        id: `upasana-vs-sadhana`,
+        title: `Upasana vs. Sadhana ("Putting a Hand Inside a Tornado")`,
+        category: `Sadhana & Upasana`,
+        guidanceRequired: false,
+        episodes: [`ep-kamakhya-secrets`, `ep-257`, `ep-dattatreya`],
+        summary: `Casual devotion prays from a safe distance for worldly favors; Sadhana prepares mind and body to step directly into the Deity’s force—like putting a hand inside a tornado—until you become a living reflection of the Devata.`,
+        deepDiveHtml: `
+          <p>In <strong>Maa Kamakhya’s Secrets</strong>, Rajarshi Nandy distinguishes everyday prayer from formal <em>Sadhana</em>. Praying with simple devotion from a distance is fine and often brings blessings. Sadhana, however, is not a transaction to acquire material objects; it is an intense inner discipline designed to transform your consciousness so you become a mirror of the Deity—because only by becoming like the Deity can you truly approach them and transcend human suffering.</p>
+          <ul>
+            <li><strong>Sankalpa &amp; Anushthana:</strong> An <em>Anushthana</em> is a concentrated sadhana bound by a <em>Sankalpa</em> (a solemn promise to the Deity). Nandy recounts undertaking a 40-day Anushthana to Maa Durga while commuting daily by train to his corporate office in Hiranandani, Mumbai.</li>
+            <li><strong>Sticklers of Truth:</strong> Unlike human friends who forgive broken plans, Deities are 100% sticklers for truth. Never make a casual Sankalpa, and never try to outsmart a Deity—they perceive your secret motives, past lifetimes, and trajectory instantaneously.</li>
+            <li><strong>Ritualism vs. Adhyatma:</strong> Blindly "copy-pasting" textbook rituals creates only minor benefit; genuine transformation requires <em>adhyatma</em> (inner spiritual intent).</li>
+          </ul>
+          <blockquote class="pull-quote">
+            “Sadhana is not to get something. Sadhana is to transform you to become a reflection of the Deity—like putting a hand inside a tornado.”
+            <cite>Rajarshi Nandy · Maa Kamakhya’s Secrets</cite>
+          </blockquote>
+        `
+      },
+      {
+        id: `seven-acharas`,
+        title: `The Graded Path: Acharas (Vedachara to Dakshinachara & Vamachara)`,
+        category: `Sadhana & Upasana`,
+        guidanceRequired: true,
+        guidanceNote: `Requires Guidance / Initiation: Formal Tantra begins at Dakshinachara, requiring Guru diksha and strict discipline.`,
+        episodes: [`ep-257`, `ep-shiva`, `ep-276`, `ep-mahavidyas`],
+        summary: `Tantra does not throw unprepared seekers into esoteric rituals; it prescribes a graded progression through the Acharas—moving from traditional festival worship into disciplined Dakshinachara and, only rarely, Vamachara or Samayachara.`,
+        deepDiveHtml: `
+          <p>As outlined by Rajarshi Nandy in <strong>Reality Of Tantra (TRS 257)</strong> and <strong>Understanding Shiva</strong>, traditional Tantra recognizes a seven-fold ladder of <em>Acharas</em> (modes of practice and conduct), ensuring seekers build capacity gradually:</p>
+          <ul>
+            <li><strong>1. Vedachara:</strong> Entry-level participation in traditional Sanatana Dharma festivals—worshipping Ganapati at Ganeshotsav, Devi at Navaratri, and Shiva at Shivaratri to begin cultivating spiritual consciousness.</li>
+            <li><strong>2. Vaishnavachara:</strong> Adopting dedicated worship of a form of Vishnu with steady <em>niyamas</em> (rules, purity, and ethical discipline).</li>
+            <li><strong>3. Shaivachara:</strong> Deepening practice alongside serious scriptural study—learning the underlying <em>tattvas</em> (philosophical principles) accumulated over millennia.</li>
+            <li><strong>4. Dakshinachara ("Right-Hand Path"):</strong> Where formal Tantra truly begins. Requires formal initiation (<em>Diksha</em>), purification of space (<em>sthana shuddhi</em>), secrecy, and <em>Nyasa</em>, while strictly adhering to sattvic vegetarian offerings parallel to Vedic norms. Nandy stresses that Dakshinachara is extraordinarily potent—one of his own phenomenal <em>siddha</em> gurus is a Dakshinachara upasaka.</li>
+            <li><strong>Vamachara, Kaulachara &amp; Samayachara:</strong> Discussed across <em>TRS 276</em> and <em>10 Mahavidyas</em>. <em>Vamachara</em> ("left-hand path") and <em>Kaulachara</em> divinize non-sattvic offerings (meat, alcohol, etc.) under intense discipline, whereas <em>Samayachara</em> (in Sri Vidya) internalizes worship entirely within consciousness.</li>
+          </ul>
+        `
+      },
+      {
+        id: `shiva-shakti-maya`,
+        title: `Shiva & Shakti: Two Poises of One Reality & Maya Redefined`,
+        category: `Cosmology & Energy`,
+        guidanceRequired: false,
+        episodes: [`ep-kartikeya`, `ep-shiva`, `ep-276`],
+        summary: `Shiva is static transcendental consciousness in samadhi; Shakti is his dynamic creative projection forming everything in the universe. Unlike world-denying views of Maya, Tantra sees the world as Shakti constricted into accessible form.`,
+        deepDiveHtml: `
+          <p>In <strong>The Warrior God Of India</strong>, Rajarshi Nandy explains that Shiva and Shakti are "one being in two different poises." Left solely in the static poise of Paramashiva, there is no creation at all. To create and engage, Shiva projects his executive creative power—<strong>Shakti</strong>—which fashions everything from the highest Devatas down to human beings and ordinary stones on the road.</p>
+          <p>Within this cosmos of Shakti exist <em>Vidya Shaktis</em> (positive forces that elevate) and <em>Avidya Shaktis</em> (negative forces and Asuras that pull downward), requiring constant spiritual discrimination.</p>
+          <ul>
+            <li><strong>Para Brahman vs. Deities:</strong> In <em>TRS 276</em>, Nandy notes that Vedanta’s <em>Para Brahman</em> is completely neutral and uninvolved—Hindus never built temples or rituals to Para Brahman. By contrast, Devatas (Shiva, Krishna, Shakti) are omnipresent, omniscient, omnipotent personal realities who respond to upasana.</li>
+            <li><strong>Maya in Tantra:</strong> In <em>Understanding Shiva</em>, Nandy clarifies that Tantra does not reject <em>Maya</em> as evil illusion to flee from. Maya is simply partial vision—Great Shakti constricting her vastness into smaller forms, even inanimate objects, so our limited minds can discover her right here. "God is not just up there; the Divine is around you."</li>
+          </ul>
+        `
+      },
+      {
+        id: `mantra-shabar-nyasa`,
+        title: `Mantra, Shabar Mantras & Nyasa ("Spiritual Tattoo")`,
+        category: `Mantra & Yantra`,
+        guidanceRequired: true,
+        guidanceNote: `Requires Guidance / Initiation: Shakti bija mantras act at lightning speed and require Abhisheka Diksha; Nyasa requires formal Guru instruction.`,
+        episodes: [`ep-257`, `ep-kali`, `ep-276`, `ep-beginners`],
+        summary: `Mantras are vibrational keys originally "seen" by Rishis (Mantra Drashta) to connect with a Deity’s subtle body. Advanced Tantric mantra sadhana pairs lakhs of repetitions with Nyasa—imprinting mantras across the physical body.`,
+        deepDiveHtml: `
+          <p>Across <strong>Reality Of Tantra (TRS 257)</strong> and <strong>Kaali Maa Special</strong>, Rajarshi Nandy unpacks how mantras operate beyond ordinary speech:</p>
+          <ul>
+            <li><strong>Rishis as Mantra Drashta:</strong> Ancient Rishis did not invent mantras intellectually; they perceived eternal truths ("seen" over 5,000–6,000 years ago). Invoking a Vedic mantra still names its Rishi to draw a fraction of that original blessing.</li>
+            <li><strong>Bija Mantras &amp; Speed:</strong> While Shiva or Krishna mantras can begin through verbal advice (<em>upadesha</em>), Shakti mantras containing <em>bija</em> (seed) syllables operate with lightning speed—triggering rapid inner heat, vivid dreams, and buried psychological complexes. Therefore, <em>Abhisheka Diksha</em> from a Guru is mandatory.</li>
+            <li><strong>Nyasa ("Spiritual Tattoo"):</strong> In Dakshinachara, the sadhaka chants specific mantras while touching designated parts of the body over months and years. Through resonance, the body itself is purified and aligned so the Deity approaches faster. Once Nyasa begins, secrecy becomes essential.</li>
+            <li><strong>Shabar Mantras:</strong> Discussed in <em>Kaali Maa Special</em>, Shabar mantras often lack dictionary meaning yet activate significantly faster than Sanskrit mantras once properly activated through their specific sadhana techniques.</li>
+          </ul>
+        `
+      },
+      {
+        id: `yantra-holy-art`,
+        title: `Yantra, Holy Art & Visual Theology of the Five Ishwaras`,
+        category: `Mantra & Yantra`,
+        guidanceRequired: false,
+        episodes: [`ep-beginners`, `ep-mahavidyas`, `ep-shiva`],
+        summary: `Tantric iconography and sacred yantras (like the Sri Yantra) are not arbitrary decorations—they are "holy art" engineered to transmit vast truths directly into the upasaka’s subconscious beyond five-sense logic.`,
+        deepDiveHtml: `
+          <p>In <strong>Hinduism For Beginners</strong>, Rajarshi Nandy explains why Tantric depictions—such as Lalita Maha Tripura Sundari or Dakshina Kali seated upon a throne upheld by five <em>Ishwaras</em> (Brahma, Vishnu, Rudra, Ishwara, and Sadashiva)—appear so intricate.</p>
+          <p>An "Ishwara" is a cosmic <em>tattva</em> (like passing a celestial degree of cosmic governance). Above Sadashiva stands Mahakala, and beyond Mahakala is Dakshina Kali. Because the ordinary rational mind tied to five senses cannot fathom such immensity, Rishis encoded those realities into sacred art and geometric <em>Yantras</em> (such as the famed <em>Sri Yantra</em> in Sri Vidya) so contemplation imprints directly onto the seeker’s psyche.</p>
+          <p>Similarly, in <strong>Reality Of Tantra</strong> and <strong>Dark Tantra</strong>, Dharma, rituals, yantras, mantras, and murtis serve as a unified "language of communication" bridging the human plane and the high realms of the Devatas.</p>
+        `
+      },
+      {
+        id: `kundalini-chakras-granthis`,
+        title: `Kundalini Jagran, Six Chakras & The Spine Granthis`,
+        category: `Cosmology & Energy`,
+        guidanceRequired: true,
+        guidanceNote: `Requires Guidance / Initiation: Mass-scale Kundalini programs are explicitly warned against as dangerous; requires a competent Guru.`,
+        episodes: [`ep-mahavidyas`, `ep-beginners`, `ep-264`],
+        summary: `Kundalini awakening releases a tremendous force through six chakras and three subtle knots (granthis). If forced improperly without a Guru or inner readiness, it can severely destabilize the mind.`,
+        deepDiveHtml: `
+          <p>Across <strong>10 Mahavidyas Explained</strong>, <strong>Dark Tantra</strong>, and <strong>Hinduism For Beginners</strong>, Rajarshi Nandy provides a grounded warning and anatomical map of Kundalini:</p>
+          <ul>
+            <li><strong>Safety First:</strong> Never chase Kundalini awakening through mass-scale programs—done incorrectly, it backfires badly and can cause someone to lose their mind. Focus instead on devotion to the Devata; through purified <em>bhakti</em> (as taught by Maharashtra’s Varkari saints via the <em>Gyaneshwari Gita</em>), Kundalini awakens safely as a background process when the time is right.</li>
+            <li><strong>Six Chakras (Cleaning Hazy Glasses):</strong> Because subtle reality governs the physical (just as invisible laws govern physical behavior), awakening Kundalini opens the six partially dormant chakras—producing crystal clarity, like wiping clean a pair of hazy glasses.</li>
+            <li><strong>Piercing the Granthis (Knots):</strong> Along the spine sit subtle blockages called <em>granthis</em>. Piercing the <strong>Brahma Granthi</strong> at the base grants unshakeable steadiness and discipline—eliminating boredom so a sadhaka can sit for hours. Next sits the <strong>Vishnu Granthi</strong> deep inside the heart.</li>
+          </ul>
+        `
+      },
+      {
+        id: `three-bodies-astral-planes`,
+        title: `Three Bodies (Sharira Traya), Overlapping Astral Realms & Entities`,
+        category: `Cosmology & Energy`,
+        guidanceRequired: true,
+        guidanceNote: `Requires Guidance / Initiation: Never invite astral entities via Ouija boards or curiosity; protection lies in regular Devata upasana.`,
+        episodes: [`ep-264`, `ep-266`],
+        summary: `Humans operate simultaneously through physical (Sthula), astral (Sukshma), and causal (Karana) bodies. The astral plane overlaps our physical space directly—housing discarnate spirits, Asuras, and high Devatas.`,
+        deepDiveHtml: `
+          <p>In <strong>Dark Tantra (TRS 264)</strong> and <strong>Encountering A Real Ghost (TRS 266)</strong>, Rajarshi Nandy maps invisible reality according to Tantra:</p>
+          <ul>
+            <li><strong>Sharira Traya:</strong> Every human possesses a <em>Sthula Sharira</em> (physical body), <em>Sukshma Sharira</em> (astral/subtle body—already active right now, not only during out-of-body experiences), and <em>Karana Sharira</em> (causal body).</li>
+            <li><strong>Two Sheets of Paper:</strong> The astral plane does not sit far away in outer space; it overlaps our physical space like a second sheet of paper laid directly atop the first.</li>
+            <li><strong>Spectrum of Beings:</strong> Discarnate beings (ghosts/lower entities) resemble humans without physical bodies, trapped by unresolved hunger, anger, or lust. Above them stand high-tier destructive forces (<em>Asuras</em> and <em>Rakshasas</em>—who ignore ordinary individuals and target only mass-scale positive sadhana or conduits of mass destruction, as Sri Aurobindo noted of Hitler). Way high above, unreachable by any negative entity, dwell the great Devatas.</li>
+            <li><strong>Their Dharma &amp; Spiritual Tests:</strong> Harmful beings act harmfully because that is their nature/dharma, like a tiger biting. When an upasaka nears a Devata’s realm, negative entities obstruct them—and the Devatas deliberately allow it to test commitment.</li>
+          </ul>
+        `
+      },
+      {
+        id: `karma-vashikaran-payback`,
+        title: `Karma, Vashikaran Rebound & Healing Payback`,
+        category: `Karma & Protection`,
+        guidanceRequired: true,
+        guidanceNote: `Requires Guidance / Initiation: "There are no free lunches in nature"—never perform coercive rituals or absorb others’ karma unprepared.`,
+        episodes: [`ep-kamakhya-secrets`, `ep-266`, `ep-dattatreya`, `ep-astrology`],
+        summary: `Mantra Shakti is governed by strict karmic law. Coercive Vashikaran rebounds every negative ripple onto its caster, and even well-intentioned healing of others’ illnesses or debts brings karmic payback unless sanctioned.`,
+        deepDiveHtml: `
+          <p>Rajarshi Nandy repeatedly emphasizes that nature is neither naive nor forgiving of ego-driven shortcuts:</p>
+          <ul>
+            <li><strong>Vashikaran Backlash (Maa Kamakhya’s Secrets):</strong> Attempting to bend another person’s free will through coercive mantra prayogas creates violent inner resistance in the target. Even if they suffer job loss, hospitalization, or ruin rather than yielding, every bit of negative fallout rebounds back onto the practitioner.</li>
+            <li><strong>The "Fast-Paced Ball" of Healing (TRS 266):</strong> Miraculously helping sick, indebted, or struggling people through deity upasana often shifts their karmic burden onto the healer—causing illness or crisis—unless one has reached the highest surrender where the Deity explicitly directs the act and absorbs the karma. As Nandy’s Guru warned: before catching a ball thrown at full pace, make sure you can hold it.</li>
+            <li><strong>Kala Jadu &amp; Kavacha Armor (Dattatreya Special):</strong> Black magic (<em>kala jadu</em>) often exploits personal objects belonging to a target, yet fails easily against someone grounded in steady mantra practice and protective <em>Kavacha</em> recitations (such as long-term <em>Om Bhairavaya Namah</em>).</li>
+          </ul>
+        `
+      },
+      {
+        id: `fear-death-smashana`,
+        title: `Fear, Death & Cremation Ground (Smashana) Symbolism`,
+        category: `Cosmology & Energy`,
+        guidanceRequired: true,
+        guidanceNote: `Requires Guidance / Initiation: Cremation ground sadhana is strictly for formally initiated, advanced practitioners—never for curious experimentation.`,
+        episodes: [`ep-shocking`, `ep-shiva`, `ep-mahavidyas`, `ep-bhairava-forms`],
+        summary: `Cremation grounds (smashana)—not graveyards—hold profound significance in Shakta and Shaiva Tantra because confronting mortality strips illusion, dissolves primal fear, and aligns with Bhairava and Nila Saraswati.`,
+        deepDiveHtml: `
+          <p>In <strong>Shocking Truth About Tantra</strong>, Rajarshi Nandy candidly confirms having performed rituals in cremation grounds (<em>smashana</em>)—explicitly distinguishing Hindu cremation grounds from graveyards.</p>
+          <p>In <strong>Understanding Shiva</strong>, he explains why the cremation ground marks the threshold between <em>Sadashiva</em> and <em>Bhairava</em>: outside the cremation ground, Shiva appears as the serene family householder; stepping into the cremation ground—the stark seat of death—Shiva becomes Bhairava, Lord of Mortality who conquers fear and governs how and when death arrives.</p>
+          <p>Similarly, <strong>Nila Saraswati</strong> sits in the cremation ground, signaling that true spontaneous wisdom (<em>vijnana</em>) arises only beyond attachment to bodily vanity and mortal fear.</p>
+        `
+      },
+      {
+        id: `householder-kamadeva-balance`,
+        title: `Householder Path (Grihastha), Kamadeva & "Spiritual Vomiting"`,
+        category: `Householder & Sacred Geography`,
+        guidanceRequired: false,
+        episodes: [`ep-276`, `ep-shiva`, `ep-257`],
+        summary: `Tantra was originally designed as an integrated householder-compatible path, not exclusively for sanyasis. Sustainable sadhana balances common-sense discipline, bounded celibacy, and a supportive marriage without sudden extremes.`,
+        deepDiveHtml: `
+          <p>In <strong>Tantric Sex In Detail (TRS 276)</strong> and <strong>Understanding Shiva</strong>, Rajarshi Nandy offers vital practical counsel for modern working householders (drawing on his own years balancing corporate office commutes with Anushthanas):</p>
+          <ul>
+            <li><strong>Not Originally Monastic:</strong> Tantra was never originally a sanyasi path—monastic sects later adopted its right-hand (<em>Dakshinachara</em>) methods because they were so powerful while keeping celibacy vows intact.</li>
+            <li><strong>Kamadeva Is Formless:</strong> Because Shiva burned Kamadeva’s physical body, desire has no single shape—making it omnipresent and impossible to crush through brute-force repression. Artificial extreme celibacy fails; only a balanced, well-integrated life paired with sadhana gradually dissolves excessive lust.</li>
+            <li><strong>"Spiritual Vomiting":</strong> Bounded periods of celibacy (10, 15, or 21 days during a Sankalpa) conserve energy. However, jumping suddenly into 4–5 hours of daily mantra japa without digestive capacity overloads the system—spilling out through sudden surges of uncontrolled lust and anger.</li>
+            <li><strong>Marriage &amp; Sadhana:</strong> If a spouse does not obstruct your sincere upasana, consider yourself deeply fortunate—they become your spiritual companion.</li>
+          </ul>
+        `
+      },
+      {
+        id: `kshetras-peethas-kumbh`,
+        title: `Kshetras, 51 Shakti Peethas & Kumbh Mela`,
+        category: `Householder & Sacred Geography`,
+        guidanceRequired: false,
+        episodes: [`ep-kamakhya-peethas`, `ep-shocking`, `ep-kamakhya-secrets`],
+        summary: `Sacred geography matters deeply in Tantra (Desha-Kala-Patra): Kshetras act as living houses anchored with a Deity’s Shakti, while astrological gatherings like the Kumbh Mela generate surges of spiritual Amrita.`,
+        deepDiveHtml: `
+          <p>In <strong>Kamakhya Temple Secrets</strong> and <strong>Shocking Truth About Tantra</strong>, Rajarshi Nandy explains why place (<em>Desha</em>) and time (<em>Kala</em>) amplify sadhana:</p>
+          <ul>
+            <li><strong>Kshetras:</strong> A Kshetra is a carefully chosen energetic residence carrying the permanent imprint of a Deity—such as Kashi (Shiva), Kamakhya (Maa Kamakhya), Ujjain (Mahakal), and Vrindavan (Krishna). Across India stand the <strong>51 Shakti Peethas</strong> born of Puranic sacred history (including Kamakhya and Bakreswar in Bengal).</li>
+            <li><strong>Kumbh Mela:</strong> Occurring every 12 years (with Ardh Kumbh at 6 years) based on specific Jupiter alignments near holy rivers, Kumbh Mela concentrates immense spiritual energy (<em>Amrita</em>) and gathers Dashanami sadhus for <em>shahi snan</em> on sacred tithis.</li>
+            <li><strong>Vigilance at Sacred Gatherings:</strong> Nandy advises visiting Kumbh in a group with normal common sense, recounting how an unscrupulous Mahavidya upasaka once invited him to a night ritual intending secretly to siphon his sadhana’s fruits—only backing down when Nandy intuitively sensed the plot and invoked his Deities’ wrath.</li>
+          </ul>
+        `
+      },
+      {
+        id: `finding-a-guru`,
+        title: `Finding a Guru: Three Generations & The Market Analogy`,
+        category: `Sadhana & Upasana`,
+        guidanceRequired: true,
+        guidanceNote: `Requires Guidance / Initiation: Check three unbroken generations of the same Deity lineage; never fall for mass-initiation promises or internet shortcuts.`,
+        episodes: [`ep-mahavidyas`, `ep-kali`, `ep-266`, `ep-276`, `ep-257`],
+        summary: `The internet myth that "a Guru magically appears when you are ready" keeps seekers passive. Finding a real Tantric Guru requires spending a year traveling and vetting three unbroken generations of the exact same sampradaya.`,
+        deepDiveHtml: `
+          <p>Across <strong>10 Mahavidyas Explained</strong>, <strong>Kaali Maa Special</strong>, and <strong>TRS 266</strong>, Rajarshi Nandy (who himself has three Gurus—in South India, North India, and Kamakhya—and refuses the label "Guru" for himself, calling himself simply an <em>upasaka</em>) lays out a concrete vetting framework:</p>
+          <ul>
+            <li><strong>The Market &amp; Amazon Analogy:</strong> A Guru will not airdrop into your living room or arrive via Amazon while you send five emails from your couch. Just as you visit five or six shops to judge quality when buying something, dedicate at least one year to visiting real Tantric sampradayas across India (such as Banaras or South Indian Sri Vidya seats), meeting disciples and trusting rational judgment alongside energetic resonance.</li>
+            <li><strong>Three Generations of Same-Path Lineage:</strong> Verify (1) the Guru, (2) the Guru’s Guru, and (3) the Guru’s Guru’s Guru. All three must belong to the <em>same</em> deity sampradaya—mixing a Tantric, a Vaishnava yogi, and a Hatha yogi tempers and breaks the specific Shakti flow. Even if one link in the lineage is ordinary (like genius skipping a generation in a family), an unbroken sampradaya still transmits living Shakti.</li>
+            <li><strong>Hands-On Guidance vs. Mass Crowds:</strong> Avoid organizations initiating 1,000 people at once and abandoning them for 10 years. A real Guru acts like a "Google Map" calibrating mantra dosage as G-force experiences arise.</li>
+          </ul>
+        `
+      },
+      {
+        id: `panchamakara-philosophy`,
+        title: `Panchamakara: Divinizing What Makes Humans Fall`,
+        category: `Mantra & Yantra`,
+        guidanceRequired: true,
+        guidanceNote: `Requires Guidance / Initiation: Strictly advanced Vamachara/Kaula practice after lakhs of mantra japa and formal Guru initiation.`,
+        episodes: [`ep-276`, `ep-shocking`, `ep-kali`],
+        summary: `The Five M’s (Panchamakara—meat, fish, alcohol, mudra/wealth, and sexual union) are advanced Vamachara ritual props designed to divinize ordinary human cravings into offerings for the Deity—never pretexts for pleasure.`,
+        deepDiveHtml: `
+          <p>In <strong>Tantric Sex In Detail (TRS 276)</strong> and <strong>Shocking Truth About Tantra</strong>, Rajarshi Nandy explains the radical psychological philosophy behind <em>Panchamakara</em>:</p>
+          <p>Conventional religion teaches that meat, alcohol, and sex cause spiritual downfall. Vamachara Tantra asks: why not consecrate and divinize those very impulses—offering them strictly to the Deity with rigorous mantras—so they become instruments of ascent rather than bondage? Yet this occurs only at an advanced stage after formal initiation and 5, 10, 15, or 20 <em>lakhs</em> of mantra japa.</p>
+          <ul>
+            <li><strong>The Fifth Makara (Panchama):</strong> Requires specific <em>puja</em>, <em>mudras</em>, postures, and uninterrupted mantra chanting—sometimes lasting 30–35 minutes without orgasm/release—while meditating on the subtle body of the Deity.</li>
+            <li><strong>Pashu Bali (Animal Sacrifice):</strong> In <em>Shocking Truth About Tantra</em>, Nandy confirms physical <em>Pashu Bali</em> is an integral, scripturally codified part of Kaula Tantra under strict rules of right time, place, and Deity—where in high sadhana, the animal is said to arrive with specific signs on its own.</li>
+          </ul>
+        `
+      }
+    ];
+
+    const QAS = [
+      {
+        id: `qa-sex`,
+        category: `Safety & Myths`,
+        question: `Is Tantra synonymous with "Tantric Sex" as taught in popular Western books?`,
+        episodeIds: [`ep-276`, `ep-257`],
+        episodeLabel: `Tantric Sex In Detail (TRS 276) · Reality Of Tantra (TRS 257)`,
+        guidanceRequired: true,
+        answerHtml: `
+          <p>As discussed by Rajarshi Nandy in <strong>Tantric Sex In Detail (TRS 276)</strong>, equating Tantra with sex is like mistaking one letter for the entire alphabet. Sex appears only as the fifth offering (<em>Panchama</em>) within advanced <em>Vamachara</em> Panchamakara rituals—after extensive initiation, puja, and lakhs of mantra japa.</p>
+          <p>Pulling sexual stamina or orgasm-delay techniques out of their mantra-and-Deity context to enhance bedroom pleasure is, in Nandy’s analogy, as absurd as extracting the meat offering from Panchamakara and calling Tantra a protein diet. Worse, practicing those techniques without mantra japa flares up lower chakras and turns practitioners into "a miniature version of a sex maniac."</p>
+        `
+      },
+      {
+        id: `qa-black-magic`,
+        category: `Safety & Myths`,
+        question: `Is Tantra the same as Black Magic (Kala Jadu) or anti-Vedic rebellion?`,
+        episodeIds: [`ep-257`, `ep-264`, `ep-kali`, `ep-dattatreya`],
+        episodeLabel: `Reality Of Tantra · Dark Tantra · Kaali Maa Special`,
+        guidanceRequired: false,
+        answerHtml: `
+          <p>No. As explained across <strong>Dark Tantra</strong> and <strong>Reality Of Tantra</strong>, Tantra is fundamentally <em>Devata upasana</em>—worship of Shiva, Shakti, and the great Hindu Gods. 99% of traditional Tantrics have nothing to do with cheap black magic (<em>jadu tona</em>).</p>
+          <p>Tantra is a neutral spiritual accelerator, like a sword: negative intent (<em>kala jadu</em>, often employing personal belongings of a target) is a misuse of ritual power, not Tantra’s goal. Nor did Tantra emerge as an anti-Brahmanical social revolt—a misconception Nandy attributes to colonial missionary hostility and Western academic bias, countered historically by Sir John Woodroffe (Arthur Avalon).</p>
+        `
+      },
+      {
+        id: `qa-no-guru`,
+        category: `Daily Practice`,
+        question: `What can an absolute beginner practice safely right now without a Guru?`,
+        episodeIds: [`ep-beginners`, `ep-kali`, `ep-kartikeya`, `ep-kamakhya-peethas`],
+        episodeLabel: `Hinduism For Beginners · Kaali Maa Special · Warrior God`,
+        guidanceRequired: false,
+        answerHtml: `
+          <p>As discussed by Rajarshi Nandy in <strong>Hinduism For Beginners</strong>, while Tantric <em>bija</em> mantras and advanced paddhatis require Guru <em>diksha</em>, Dharma leaves generous, powerful practices open to everyone without permission:</p>
+          <ul>
+            <li><strong>108 Names (Ashtottara Shatanama) or 1000 Names (Sahasranama):</strong> Choose a Deity matching your heart (Ganapati, Hanuman, Krishna, Shiva, Bhairava, Kali, or Skanda). Bathe cleanly, wear fresh clothes, sit in one fixed spot, light one diya and fragrant agarbatti, offer water and simple sattvic food (<em>bhog</em>), and chant the 108 names 5–7 times daily without breaking discipline for months.</li>
+            <li><strong>Specific Safe Observances:</strong> Light a diya on <em>Shukla Paksha Shashthi</em> for Skanda’s 108 names, or chant simple <em>Om Bhairavaya Namah</em> on <em>Ashtami</em> while leaving prasad outside for animals.</li>
+            <li><strong>Crucial Fitness Check:</strong> Never force fierce Mahavidya names (such as Chhinnamasta) if you are extremely soft-natured—intense experiences can frighten you within 10 days. Keep practices sattvic and patient; when ready, the Deity arranges the next step.</li>
+          </ul>
+        `
+      },
+      {
+        id: `qa-guru-appears`,
+        category: `Daily Practice`,
+        question: `Does a Guru really appear automatically when the student is ready?`,
+        episodeIds: [`ep-mahavidyas`, `ep-kali`, `ep-266`],
+        episodeLabel: `10 Mahavidyas Explained · Kaali Maa Special`,
+        guidanceRequired: true,
+        answerHtml: `
+          <p>As discussed by Rajarshi Nandy in <strong>10 Mahavidyas Explained</strong>, waiting passively at home expecting a miraculous master to materialize is "all a fairy tale." Sending five emails on the internet does not count as searching—even to buy a shirt you visit multiple shops.</p>
+          <p>He advises taking a year to travel and meet authentic Tantric sampradayas (such as in Banaras or South India’s Sri Vidya traditions), observing disciples, testing energetic resonance, and verifying <strong>three unbroken generations</strong> of Gurus on the exact same Deity path—all while keeping up your daily Guru-free upasana so the Deity guides your steps.</p>
+        `
+      },
+      {
+        id: `qa-kundalini`,
+        category: `Safety & Myths`,
+        question: `What happens when Kundalini awakens—and why is forcing it dangerous?`,
+        episodeIds: [`ep-mahavidyas`, `ep-beginners`, `ep-264`],
+        episodeLabel: `10 Mahavidyas Explained · Dark Tantra · Beginners`,
+        guidanceRequired: true,
+        answerHtml: `
+          <p>As discussed in <strong>10 Mahavidyas Explained</strong> and <strong>Dark Tantra</strong>, Kundalini awakening unleashes an immense primal force that opens the six chakras and pierces spine knots like the <em>Brahma Granthi</em> (yielding discipline) and <em>Vishnu Granthi</em> (heart). Done incorrectly or through mass-scale workshops without a competent Guru, it backfires severely—even causing someone to lose their mind.</p>
+          <p>Nandy’s counsel is clear: stop obsessing over Kundalini techniques. Focus sincerely on devotion and upasana to your Devata, and Kundalini will awaken organically and safely in the background whenever you are truly ready to digest it.</p>
+        `
+      },
+      {
+        id: `qa-siddhis`,
+        category: `Philosophy`,
+        question: `Are psychic abilities dormant in everyone—and should seekers avoid Siddhis?`,
+        episodeIds: [`ep-mahavidyas`, `ep-266`],
+        episodeLabel: `10 Mahavidyas Explained`,
+        guidanceRequired: false,
+        answerHtml: `
+          <p>Yes—in <strong>10 Mahavidyas Explained</strong>, Rajarshi Nandy affirms that every potential, including extrasensory abilities like clairvoyance and clairaudience, lies dormant within everyone. However, Tantra never asks you to chase psychic powers directly.</p>
+          <p>At the same time, he critiques post-British theoretical spirituality that demonizes Siddhis: claiming "I want to do sadhana without Siddhis" is like jumping into a swimming pool and insisting you do not want to get wet. Siddhis arise organically along the path; they are simply meaningless—mere undigested energy—if they are not accompanied by inner steadiness, balance, and transformation.</p>
+        `
+      },
+      {
+        id: `qa-pashu-bali`,
+        category: `Safety & Myths`,
+        question: `Why do Kaula Tantra texts mandate physical animal sacrifice (Pashu Bali)?`,
+        episodeIds: [`ep-shocking`, `ep-kali`],
+        episodeLabel: `Shocking Truth About Tantra · Kaali Maa Special`,
+        guidanceRequired: true,
+        answerHtml: `
+          <p>As discussed in <strong>Shocking Truth About Tantra</strong>, Rajarshi Nandy states candidly that physical <em>Pashu Bali</em> (animal sacrifice) is an integral, scripturally established component of <em>Kaula Tantra</em>—not merely a metaphor for sacrificing inner impurities (though inner sacrifice is another valid layer).</p>
+          <p>He notes that non-Kaula critics often overlook how widespread ordinary meat consumption already is worldwide, turning diet into moral superiority. Yet within Tantra itself, Pashu Bali is strictly bound to authentic Kaula lineages, exact timing, right place, right Deity, and severe problems otherwise unsolvable—never casual cruelty.</p>
+        `
+      },
+      {
+        id: `qa-ouija-ghosts`,
+        category: `Safety & Myths`,
+        question: `Do ghosts and demonic entities exist—and why are Ouija boards so dangerous?`,
+        episodeIds: [`ep-266`, `ep-264`],
+        episodeLabel: `Encountering A Real Ghost (TRS 266) · Dark Tantra (TRS 264)`,
+        guidanceRequired: true,
+        answerHtml: `
+          <p>In <strong>TRS 266</strong>, Rajarshi Nandy describes ghosts/discarnate beings as humans without physical bodies trapped in the overlapping astral plane by unresolved hunger, anger, or lust. Agitated, they trouble anyone nearby.</p>
+          <p>He strongly warns against Ouija boards or spirit-calling out of curiosity: lower entities respond within days, and once invited, they inflict turmoil not only on you but on your family and loved ones. Unless you are formally trained like an exorcist entering an army, stay completely out of that zone—the best protection for ordinary people is steady <em>upasana</em> of the great Devatas.</p>
+        `
+      },
+      {
+        id: `qa-tests-entities`,
+        category: `Experiences`,
+        question: `Why do negative entities attack seekers whose sadhana is progressing well?`,
+        episodeIds: [`ep-264`, `ep-266`],
+        episodeLabel: `Dark Tantra (TRS 264) · TRS 266`,
+        guidanceRequired: false,
+        answerHtml: `
+          <p>As explained in <strong>Dark Tantra (TRS 264)</strong>, once a seeker advances beyond "nursery-level" devotion and draws near to a Devata’s realm, negative astral entities step in to obstruct them—and the Devata knows yet deliberately does not intervene at first.</p>
+          <p>Why? It is a test of commitment. Advancing to the Devata’s realm means transcending ordinary human vulnerability to sorrow and depression; passing through those trials proves your resolve. High-tier <em>Asuras</em>, however, do not waste time on ordinary beginners—they target massive positive upasanas or historical conduits of destruction.</p>
+        `
+      },
+      {
+        id: `qa-kantara-avesham`,
+        category: `Experiences`,
+        question: `What happened spiritually in the climax of "Kantara"—is divine possession real?`,
+        episodeIds: [`ep-264`],
+        episodeLabel: `Dark Tantra (TRS 264)`,
+        guidanceRequired: false,
+        answerHtml: `
+          <p>In <strong>Dark Tantra (TRS 264)</strong>, Rajarshi Nandy identifies the final 15–20 minutes of <em>Kantara</em>—where a Kshetrapala enters the protagonist—as reflecting <strong>Avesham</strong> (known in Bengal as <strong>Bhorha</strong>), which cannot merely be acted. He notes the actor reportedly gave up non-vegetarian food for 20 days, survived on coconut water late in preparation, and took guidance from advanced upasakas.</p>
+          <p>Unlike Abrahamic traditions that view possession as purely demonic, Hinduism recognizes divine possession by Shiva or a Devata as liberating—representing the pinnacle of <em>upasana</em> (<em>samavesha</em>), where the Deity inhabits the devotee’s body.</p>
+        `
+      },
+      {
+        id: `qa-healing-karma`,
+        category: `Safety & Myths`,
+        question: `If your Mantra practice gets strong, should you use it to heal others’ illnesses or debts?`,
+        episodeIds: [`ep-266`, `ep-kamakhya-secrets`],
+        episodeLabel: `Encountering A Real Ghost (TRS 266) · Maa Kamakhya’s Secrets`,
+        guidanceRequired: true,
+        answerHtml: `
+          <p>Not casually. In <strong>TRS 266</strong>, Rajarshi Nandy cautions that while sincere upasakas can miraculously relieve someone’s sickness, joblessness, or financial debt, there are "no free lunches in nature"—the practitioner often suffers direct karmic payback in their own health or life.</p>
+          <p>Unless you have reached the elevated stage where the Devata explicitly instructs you and assumes the karma, or you possess the capacity to absorb that "fast-paced ball," intervening indiscriminately is unwise.</p>
+        `
+      },
+      {
+        id: `qa-broken-sankalpa`,
+        category: `Daily Practice`,
+        question: `What happens if you break a Sankalpa (promise) made to a Deity?`,
+        episodeIds: [`ep-257`, `ep-266`],
+        episodeLabel: `Reality Of Tantra (TRS 257) · TRS 266`,
+        guidanceRequired: false,
+        answerHtml: `
+          <p>In <strong>Reality Of Tantra (TRS 257)</strong>, Rajarshi Nandy warns that Deities are absolute sticklers for truth—not like friends who shrug off a canceled coffee plan. While small hiccups at beginner stages carry lighter consequences, breaking a formal <em>Sankalpa</em> at deeper stages invites real trouble.</p>
+          <p>His rule is simple: either do not make a formal promise at all, or fulfill it completely. Never try to outsmart a Deity or hide secret motives behind pious words—the Deity sees past lifetimes, present intent, and future momentum simultaneously.</p>
+        `
+      },
+      {
+        id: `qa-spiritual-vomiting`,
+        category: `Experiences`,
+        question: `Why do people suddenly experience intense lust or anger after starting heavy Mantra japa?`,
+        episodeIds: [`ep-276`, `ep-257`],
+        episodeLabel: `Tantric Sex In Detail (TRS 276) · Reality Of Tantra (TRS 257)`,
+        guidanceRequired: true,
+        answerHtml: `
+          <p>In <strong>TRS 276</strong>, Rajarshi Nandy calls this <strong>"spiritual vomiting."</strong> Just as eating more food than your stomach can digest makes you vomit, jumping abruptly into 4–5 hours of daily mantra japa without prior capacity floods your subtle system with energy it cannot absorb.</p>
+          <p>That unassimilated shakti immediately leaks out through two primary channels: sudden surges of unrestricted lust and uncontrollable anger—which rapidly drain everything you built. This is why a hands-on Guru must pace your practice and help integrate intense experiences ("G-forces in a fighter jet").</p>
+        `
+      },
+      {
+        id: `qa-angels-brahman`,
+        category: `Philosophy`,
+        question: `How do Hindu Devatas differ from Western angels and Vedantic Para Brahman?`,
+        episodeIds: [`ep-264`, `ep-276`, `ep-shiva`],
+        episodeLabel: `Dark Tantra (TRS 264) · TRS 276 · Understanding Shiva`,
+        guidanceRequired: false,
+        answerHtml: `
+          <p>In <strong>Dark Tantra (TRS 264)</strong>, Rajarshi Nandy explains that Devatas are far more powerful than angels—capable of both total transcendence and descending personally into a <em>murti</em>. Angels are tied to specific Western religious modes and cultures and do not respond simply to Hindu <em>bhaktibhava</em>; meanwhile, ancient Greek, Roman, and Egyptian cultures originally worshipped multiple devatas (for example, Anubis parallels Bhairava).</p>
+          <p>Vis-à-vis <strong>Para Brahman</strong> (<strong>TRS 276</strong>): Para Brahman is the neutral, uninvolved universal absolute—which is why Hindus never built temples or rituals to Para Brahman. Devatas are the living, accessible, omnipotent faces of the Divine with whom humans build an intimate relationship.</p>
+        `
+      },
+      {
+        id: `qa-beyond-nirvana`,
+        category: `Philosophy`,
+        question: `What happens if an upasaka goes beyond Nirvana and reflects their Deity?`,
+        episodeIds: [`ep-dattatreya`],
+        episodeLabel: `Exploring Havan, Japa & Dattatreya`,
+        guidanceRequired: false,
+        answerHtml: `
+          <p>As discussed in the <strong>Dattatreya Special</strong>, going beyond <em>Nirvana</em> back into transformed human consciousness cannot be forced by ego or free will—some higher power must will it. When an adept reaches that pinnacle, their consciousness perceives the entire universe as a reflection of their specific Ishta Devata’s nature:</p>
+          <ul>
+            <li><strong>Shiva upasaka:</strong> Perceives the static, unshakeable Capital-S Self as the substratum of all reality.</li>
+            <li><strong>Maa Durga upasaka:</strong> Perceives beauty inside constant cosmic friction from atom to star.</li>
+            <li><strong>Krishna upasaka:</strong> Perceives every phenomenon as an expansion of Divine Love.</li>
+            <li><strong>Kali upasaka:</strong> Perceives an uncontainable primal force that births all creation.</li>
+          </ul>
+          <p>Such rare <em>siddhas</em> transform the very atmosphere around them, though they seldom appear in the public eye—and attaining this from zero takes more than one lifetime.</p>
+        `
+      },
+      {
+        id: `qa-51-lakh-kumbh`,
+        category: `Experiences`,
+        question: `How did Rajarshi Nandy’s collective Bhairava japa reach 51 lakh—and what happened at Kumbh?`,
+        episodeIds: [`ep-kamakhya-peethas`, `ep-shocking`],
+        episodeLabel: `Kamakhya Temple Secrets · Shocking Truth About Tantra`,
+        guidanceRequired: false,
+        answerHtml: `
+          <p>In <strong>Kamakhya Temple Secrets</strong>, Nandy explains that when a Deity wishes to awaken among people, humans act merely as a <em>nimitta</em> (instrument)—his very first TRS episode was unexpectedly scheduled on <em>Bhairava Jayanti</em>. Afterward, a tiny Ashtami group ritual (<em>Om Bhairavaya Namah</em> with one diya, mala, and prasad left outside for animals) expanded organically within one year to nearly <strong>51 lakh japa</strong> on Krishna Paksha Ashtami.</p>
+          <p>In <strong>Shocking Truth About Tantra</strong>, he pairs that inspiration with realism from Kumbh Mela: an advanced Mahavidya upasaka invited him to a night ritual secretly intending to transfer Nandy’s sadhana fruits to himself. Sensing something off intuitively, Nandy fiercely warned that his Deities would not spare him—prompting the practitioner to fold his hands in <em>namaskara</em> to Nandy’s Deities and walk away.</p>
+        `
+      }
+    ];
+
+    const GLOSSARY = [
+      {
+        term: `Achara`,
+        category: `Lineage & Initiation`,
+        meaning: `Mode of spiritual conduct and graded practice level in Tantra (e.g., Vedachara, Vaishnavachara, Shaivachara, Dakshinachara, Vamachara, Kaulachara, Samayachara).`,
+        episodes: [`ep-257`, `ep-mahavidyas`]
+      },
+      {
+        term: `Adhyatma`,
+        category: `Philosophy & Tattva`,
+        meaning: `Genuine inner spiritual orientation and self-transformation, distinguishing living sadhana from mechanical "copy-paste" ritualism.`,
+        episodes: [`ep-dattatreya`]
+      },
+      {
+        term: `Agama`,
+        category: `Lineage & Initiation`,
+        meaning: `Sacred scriptures closely allied to the Tantras, prescribing authentic Deity worship methods for Kali Yuga.`,
+        episodes: [`ep-beginners`, `ep-kamakhya-peethas`]
+      },
+      {
+        term: `Amavasya & Purnima`,
+        category: `Practice & Ritual`,
+        meaning: `New Moon (Amavasya, aligned with Mahakali) and Full Moon (Purnima, aligned with Tripura Sundari); Maa Kamakhya encompasses both.`,
+        episodes: [`ep-kali`, `ep-kamakhya-secrets`, `ep-shocking`]
+      },
+      {
+        term: `Anushthana`,
+        category: `Practice & Ritual`,
+        meaning: `A concentrated, time-bound spiritual observance undertaken with a formal promise (Sankalpa) to a Deity—such as Nandy’s 40-day Durga Anushthana.`,
+        episodes: [`ep-257`, `ep-276`]
+      },
+      {
+        term: `Ashtottara Shatanama`,
+        category: `Practice & Ritual`,
+        meaning: `108 sacred names of a Deity; safe for anyone to chant daily with a diya and incense without requiring Guru initiation.`,
+        episodes: [`ep-beginners`, `ep-kartikeya`]
+      },
+      {
+        term: `Asura & Rakshasa`,
+        category: `Subtle Realms & States`,
+        meaning: `Highest tier of negative cosmic forces in Dharma; they target large-scale positive sadhana or mass-destruction human conduits rather than average beginners.`,
+        episodes: [`ep-266`, `ep-shiva`, `ep-kamakhya-peethas`]
+      },
+      {
+        term: `Avesham (Bhorha)`,
+        category: `Subtle Realms & States`,
+        meaning: `Divine entry or possession by a Deity or Kshetrapala into a prepared upasaka (called Bhorha in Bengal), seen in the climax of Kantara.`,
+        episodes: [`ep-264`, `ep-257`]
+      },
+      {
+        term: `Bhakti / Bhaktibhava`,
+        category: `Philosophy & Tattva`,
+        meaning: `Heartfelt devotion toward a personal Deity; when purified through sadhana, it safely awakens deeper energies like Kundalini in the background.`,
+        episodes: [`ep-264`, `ep-257`]
+      },
+      {
+        term: `Bhog / Prasad`,
+        category: `Practice & Ritual`,
+        meaning: `Ritual food offering presented to a Deity (vegetarian/sattvic in Dakshinachara and beginner practice), later consumed or shared as consecrated grace.`,
+        episodes: [`ep-257`, `ep-beginners`, `ep-kamakhya-peethas`, `ep-shiva`]
+      },
+      {
+        term: `Bija Mantra`,
+        category: `Practice & Ritual`,
+        meaning: `Condensed "seed" syllables in Shakti mantras that act with lightning speed and therefore require formal Guru Abhisheka Diksha.`,
+        episodes: [`ep-257`]
+      },
+      {
+        term: `Brahma & Vishnu Granthi`,
+        category: `Subtle Realms & States`,
+        meaning: `Subtle energetic knots along the spine pierced by rising Kundalini: piercing Brahma Granthi (base) yields unwavering sadhana steadiness; Vishnu Granthi sits deep in the heart.`,
+        episodes: [`ep-beginners`]
+      },
+      {
+        term: `Brahmacharya`,
+        category: `Practice & Ritual`,
+        meaning: `Bounded celibacy (e.g., 10, 15, or 21 days during a Sankalpa) to conserve spiritual power; sudden forced extreme celibacy is discouraged.`,
+        episodes: [`ep-276`]
+      },
+      {
+        term: `Dakshinachara`,
+        category: `Lineage & Initiation`,
+        meaning: `The "right-hand path" where formal Tantric initiation, Nyasa, and secrecy begin while strictly using sattvic vegetarian offerings parallel to Vedic norms.`,
+        episodes: [`ep-257`, `ep-shiva`, `ep-276`, `ep-mahavidyas`]
+      },
+      {
+        term: `Desha, Kala & Patra`,
+        category: `Practice & Ritual`,
+        meaning: `Place, auspicious time/tithi, and proper offering/conditions—the foundational pillars governing when and how a Tantric ritual succeeds.`,
+        episodes: [`ep-kamakhya-secrets`, `ep-shocking`]
+      },
+      {
+        term: `Devata`,
+        category: `Philosophy & Tattva`,
+        meaning: `An omnipresent, omniscient, omnipotent personal God capable of both transcendental infinity and descending into a murti for intimate worship.`,
+        episodes: [`ep-264`, `ep-276`, `ep-beginners`]
+      },
+      {
+        term: `Diksha (Abhisheka Diksha)`,
+        category: `Lineage & Initiation`,
+        meaning: `Formal initiation from an unbroken lineage Guru transmitting living Shakti, mandatory before practicing Shakti bija mantras or advanced Tantra.`,
+        episodes: [`ep-257`, `ep-kali`, `ep-mahavidyas`, `ep-beginners`]
+      },
+      {
+        term: `Graha`,
+        category: `Philosophy & Tattva`,
+        meaning: `Literally "grasper of consciousness"—the 9 cosmic influencers in Jyotisha (including Sun, Moon, Rahu, and Ketu) that channel karmic tendencies.`,
+        episodes: [`ep-astrology`, `ep-mahavidyas`, `ep-shiva`]
+      },
+      {
+        term: `Ishta Devata`,
+        category: `Philosophy & Tattva`,
+        meaning: `The chosen personal Deity who resonates most deeply with a seeker’s nature under Sanatana Dharma’s "democracy of choice."`,
+        episodes: [`ep-beginners`, `ep-276`]
+      },
+      {
+        term: `Kavacha`,
+        category: `Practice & Ritual`,
+        meaning: `Protective armor hymns (stotras) associated with each Deity that shield a practitioner against negative psychic or mantra influences.`,
+        episodes: [`ep-dattatreya`]
+      },
+      {
+        term: `Kshetra & Kshetrapala`,
+        category: `Philosophy & Tattva`,
+        meaning: `A consecrated geographical "house" holding a Deity’s Shakti (e.g., Kashi, Kamakhya, Ujjain), guarded by a fierce protector spirit/deity (Kshetrapala).`,
+        episodes: [`ep-kamakhya-peethas`, `ep-264`, `ep-257`]
+      },
+      {
+        term: `Maya`,
+        category: `Philosophy & Tattva`,
+        meaning: `In Tantra, partial perception caused by Great Shakti constricting herself into smaller, tangible forms so humans can find the Divine everywhere around them.`,
+        episodes: [`ep-shiva`]
+      },
+      {
+        term: `Nimitta`,
+        category: `Philosophy & Tattva`,
+        meaning: `A human being acting solely as a humble instrument through whom a Deity orchestrates an awakening or event.`,
+        episodes: [`ep-kamakhya-peethas`]
+      },
+      {
+        term: `Nyasa`,
+        category: `Practice & Ritual`,
+        meaning: `Touching specific body parts while chanting mantras over years to consecrate the body like a "spiritual tattoo" so the Deity approaches faster.`,
+        episodes: [`ep-257`]
+      },
+      {
+        term: `Panchamakara`,
+        category: `Lineage & Initiation`,
+        meaning: `The "Five M’s" (meat, fish, alcohol, mudra/money, sexual union) used strictly as consecrated offerings to divinize human impulses in advanced Vamachara.`,
+        episodes: [`ep-276`]
+      },
+      {
+        term: `Pashu Bali`,
+        category: `Practice & Ritual`,
+        meaning: `Scripturally regulated physical animal sacrifice integral to Kaula Tantra under strict rules of right time, place, and Deity.`,
+        episodes: [`ep-shocking`]
+      },
+      {
+        term: `Prayoga`,
+        category: `Practice & Ritual`,
+        meaning: `Directed ritual application of accumulated spiritual power toward a specific outcome—distinctive to Tantra among Indian paths.`,
+        episodes: [`ep-shiva`, `ep-mahavidyas`, `ep-dattatreya`]
+      },
+      {
+        term: `Purva Samskara`,
+        category: `Philosophy & Tattva`,
+        meaning: `Latent spiritual tendencies and accumulated practice momentum carried over from previous lifetimes.`,
+        episodes: [`ep-kamakhya-secrets`, `ep-257`, `ep-kartikeya`, `ep-dattatreya`]
+      },
+      {
+        term: `Sampradaya`,
+        category: `Lineage & Initiation`,
+        meaning: `An unbroken multi-generational spiritual lineage carrying living Shakti of a primordial Devata within scriptural boundaries.`,
+        episodes: [`ep-kali`, `ep-mahavidyas`, `ep-257`]
+      },
+      {
+        term: `Sharira Traya`,
+        category: `Subtle Realms & States`,
+        meaning: `The three bodies of a being: Sthula Sharira (gross physical), Sukshma Sharira (active astral/subtle), and Karana Sharira (causal).`,
+        episodes: [`ep-264`]
+      }
+    ];
+
+    // =========================================================================
+    // STATE MANAGEMENT
+    // =========================================================================
+    let state = {
+      deityCat: `All`,
+      conceptCat: `All`,
+      qaCat: `All`,
+      glossaryCat: `All`,
+      glossaryQuery: ``,
+      activeEpisodeId: null,
+      allConceptsExpanded: false,
+      expandedConcepts: {},
+      expandedQas: {},
+      lastFocusedEl: null
+    };
+
+    // =========================================================================
+    // HELPERS (Defensive, Zero Inline Hex, Pure DOM)
+    // =========================================================================
+    function getEpisodeById(id) {
+      return EPISODES.find(function (ep) { return ep.id === id; }) || null;
+    }
+
+    function formatEpisodeAttribution(epIds) {
+      if (!epIds || !epIds.length) return `As discussed by Rajarshi Nandy on TRS`;
+      const names = epIds.map(function (id) {
+        const ep = getEpisodeById(id);
+        return ep ? ep.code : id;
+      });
+      return `As discussed by Rajarshi Nandy in ` + names.join(` · `);
+    }
+
+    function matchesEpisode(epIds) {
+      if (!state.activeEpisodeId) return true;
+      return Array.isArray(epIds) && epIds.indexOf(state.activeEpisodeId) !== -1;
+    }
+
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: `smooth`, block: `start` });
+      closeSearchPanel();
+    }
+
+    function setActivePill(containerId, clickedBtn) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      const pills = container.querySelectorAll(`.filter-pill`);
+      pills.forEach(function (p) { p.classList.remove(`active`); });
+      if (clickedBtn) clickedBtn.classList.add(`active`);
+    }
+
+    function refreshIcons() {
+      if (typeof lucide !== `undefined` && lucide.createIcons) {
+        lucide.createIcons();
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    // =========================================================================
+    // RENDERERS
+    // =========================================================================
+    function renderDeities() {
+      const grid = document.getElementById(`deity-grid`);
+      if (!grid) return;
+
+      const filtered = DEITIES.filter(function (d) {
+        const catOk = state.deityCat === `All` || d.category === state.deityCat;
+        const epOk = matchesEpisode(d.episodes);
+        return catOk && epOk;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="empty-state">No deities match the current category and episode filter. <br><button type="button" class="btn-ghost" style="margin-top:var(--space-md);" onclick="resetAllFilters()">Reset Filters</button></div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(function (d) {
+        const badgeHtml = d.guidanceRequired
+          ? `<span class="safety-badge"><i data-lucide="shield-alert" style="width:12px;height:12px;" aria-hidden="true"></i> Guidance / Initiation</span>`
+          : `<span class="tag-chip">Beginner Accessible</span>`;
+
+        return `
+          <button type="button" class="deity-card" onclick="openDeityDrawer('${d.id}')">
+            <div>
+              <div class="deity-card-top">
+                <span class="deity-tradition">${d.category}</span>
+                ${badgeHtml}
+              </div>
+              <h3 class="deity-name">${d.name}</h3>
+              <p class="deity-epithet">${d.epithet}</p>
+              <p class="deity-overview" style="margin-top:var(--space-sm);">${d.overview}</p>
+            </div>
+            <div class="deity-card-footer">
+              <span class="attribution-note">${formatEpisodeAttribution(d.episodes.slice(0, 2))}</span>
+              <span class="explore-cue">Open Dossier <i data-lucide="arrow-right" style="width:13px;height:13px;" aria-hidden="true"></i></span>
+            </div>
+          </button>
+        `;
+      }).join(``);
+
+      refreshIcons();
+    }
+
+    function renderConcepts() {
+      const grid = document.getElementById(`concept-grid`);
+      if (!grid) return;
+
+      const filtered = CONCEPTS.filter(function (c) {
+        const catOk = state.conceptCat === `All` || c.category === state.conceptCat;
+        const epOk = matchesEpisode(c.episodes);
+        return catOk && epOk;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="empty-state">No core concepts match this filter combination. <br><button type="button" class="btn-ghost" style="margin-top:var(--space-md);" onclick="resetAllFilters()">Reset Filters</button></div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(function (c) {
+        const isOpen = !!state.expandedConcepts[c.id];
+        const badgeHtml = c.guidanceRequired
+          ? `<span class="safety-badge" title="${c.guidanceNote}"><i data-lucide="shield-alert" style="width:12px;height:12px;" aria-hidden="true"></i> Requires Guidance / Initiation</span>`
+          : `<span class="tag-chip">${c.category}</span>`;
+
+        const guidanceBox = c.guidanceRequired
+          ? `<p style="padding:var(--space-sm) var(--space-md);background:var(--warning-bg);border:1px solid var(--warning-border);border-radius:var(--rounded);color:var(--warning);font-size:0.86rem;"><strong>Guidance Note:</strong> ${c.guidanceNote}</p>`
+          : ``;
+
+        return `
+          <article id="concept-${c.id}" class="concept-card">
+            <div class="concept-header">
+              <div>
+                <span class="deity-tradition">${c.category}</span>
+                <h3 class="concept-title">${c.title}</h3>
+              </div>
+              ${badgeHtml}
+            </div>
+            <p class="concept-summary">${c.summary}</p>
+            <div class="attribution-note">
+              <i data-lucide="mic" style="width:13px;height:13px;color:var(--primary);" aria-hidden="true"></i>
+              <span>${formatEpisodeAttribution(c.episodes)}</span>
+            </div>
+            <button
+              type="button"
+              class="toggle-depth-btn"
+              aria-expanded="${isOpen ? `true` : `false`}"
+              onclick="toggleConceptDepth('${c.id}')"
+            >
+              <span>${isOpen ? `Hide Deep Dive` : `Summary / Deep Dive`}</span>
+              <i data-lucide="${isOpen ? `chevron-up` : `chevron-down`}" style="width:14px;height:14px;" aria-hidden="true"></i>
+            </button>
+            <div class="concept-deep-dive ${isOpen ? `open` : ``}">
+              ${guidanceBox}
+              ${c.deepDiveHtml}
+            </div>
+          </article>
+        `;
+      }).join(``);
+
+      refreshIcons();
+    }
+
+    function renderQas() {
+      const list = document.getElementById(`qa-list`);
+      if (!list) return;
+
+      const filtered = QAS.filter(function (q) {
+        const catOk = state.qaCat === `All` || q.category === state.qaCat;
+        const epOk = matchesEpisode(q.episodeIds);
+        return catOk && epOk;
+      });
+
+      if (!filtered.length) {
+        list.innerHTML = `<div class="empty-state">No Q&amp;As match the active filter. <br><button type="button" class="btn-ghost" style="margin-top:var(--space-md);" onclick="resetAllFilters()">Reset Filters</button></div>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map(function (q) {
+        const isOpen = !!state.expandedQas[q.id];
+        const safetyHtml = q.guidanceRequired
+          ? `<span class="safety-badge"><i data-lucide="shield-alert" style="width:12px;height:12px;" aria-hidden="true"></i> Requires Guidance / Initiation</span>`
+          : ``;
+
+        return `
+          <div id="qa-${q.id}" class="qa-item">
+            <button
+              type="button"
+              class="qa-trigger"
+              aria-expanded="${isOpen ? `true` : `false`}"
+              onclick="toggleQa('${q.id}')"
+            >
+              <div class="qa-question-wrap">
+                <div class="qa-meta-row">
+                  <span class="tag-chip">${q.category}</span>
+                  ${safetyHtml}
+                  <span class="attribution-note">${q.episodeLabel}</span>
+                </div>
+                <h3 class="qa-question">${q.question}</h3>
+              </div>
+              <i data-lucide="${isOpen ? `minus` : `plus`}" style="width:18px;height:18px;color:var(--primary);flex-shrink:0;" aria-hidden="true"></i>
+            </button>
+            <div class="qa-body ${isOpen ? `open` : ``}">
+              ${q.answerHtml}
+            </div>
+          </div>
+        `;
+      }).join(``);
+
+      refreshIcons();
+    }
+
+    function renderGlossary() {
+      const grid = document.getElementById(`glossary-grid`);
+      if (!grid) return;
+
+      const q = state.glossaryQuery.trim().toLowerCase();
+      const filtered = GLOSSARY.filter(function (g) {
+        const catOk = state.glossaryCat === `All` || g.category === state.glossaryCat;
+        const epOk = matchesEpisode(g.episodes);
+        const queryOk = !q || g.term.toLowerCase().indexOf(q) !== -1 || g.meaning.toLowerCase().indexOf(q) !== -1;
+        return catOk && epOk && queryOk;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="empty-state">No Sanskrit terms match "${escapeHtml(state.glossaryQuery)}". <br><button type="button" class="btn-ghost" style="margin-top:var(--space-md);" onclick="clearGlossaryFilter()">Clear Search</button></div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(function (g) {
+        return `
+          <article class="glossary-card">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:var(--space-xs);flex-wrap:wrap;">
+              <h3 class="glossary-term">${g.term}</h3>
+              <span class="tag-chip">${g.category}</span>
+            </div>
+            <p class="glossary-def">${g.meaning}</p>
+            <span class="attribution-note" style="margin-top:auto;padding-top:var(--space-xs);">${formatEpisodeAttribution(g.episodes)}</span>
+          </article>
+        `;
+      }).join(``);
+    }
+
+    function renderEpisodes() {
+      const container = document.getElementById(`episode-timeline`);
+      if (!container) return;
+
+      container.innerHTML = EPISODES.map(function (ep) {
+        const isSelected = state.activeEpisodeId === ep.id;
+        const themesHtml = ep.themes.map(function (t) { return `<span class="tag-chip">${t}</span>`; }).join(``);
+        const takeawaysHtml = ep.takeaways.map(function (t) { return `<li>${t}</li>`; }).join(``);
+
+        return `
+          <article id="episode-${ep.id}" class="episode-card ${isSelected ? `selected` : ``}">
+            <span class="episode-dot" aria-hidden="true"></span>
+            <div class="episode-header">
+              <div>
+                <span class="deity-tradition">${ep.era} · ${ep.code}</span>
+                <h3 class="episode-title">${ep.title}</h3>
+              </div>
+              <button
+                type="button"
+                class="${isSelected ? `btn-primary` : `btn-ghost`}"
+                onclick="toggleEpisodeFilter('${ep.id}')"
+              >
+                <i data-lucide="filter" style="width:14px;height:14px;" aria-hidden="true"></i>
+                <span>${isSelected ? `Filtering Active (Clear)` : `Filter Site by Episode`}</span>
+              </button>
+            </div>
+            <div class="filter-row">${themesHtml}</div>
+            <ul class="episode-takeaways">${takeawaysHtml}</ul>
+            <p class="attribution-note" style="margin:var(--space-xs) 0 0 0;">Source: ${ep.sourceFile}</p>
+          </article>
+        `;
+      }).join(``);
+
+      refreshIcons();
+    }
+
+    // =========================================================================
+    // DRAWERS (Deity Dossier & Quick Glossary Drawer)
+    // =========================================================================
+    function openDeityDrawer(deityId) {
+      const d = DEITIES.find(function (item) { return item.id === deityId; });
+      if (!d) return;
+
+      state.lastFocusedEl = document.activeElement;
+
+      const kicker = document.getElementById(`drawer-kicker`);
+      const title = document.getElementById(`drawer-title`);
+      const subtitle = document.getElementById(`drawer-subtitle`);
+      const body = document.getElementById(`drawer-body`);
+
+      if (!kicker || !title || !subtitle || !body) return;
+
+      kicker.textContent = `${d.category} · Deity Dossier`;
+      title.textContent = d.name;
+      subtitle.textContent = d.epithet;
+
+      const safetyBanner = d.guidanceRequired
+        ? `<div class="safety-badge" style="align-self:flex-start;"><i data-lucide="shield-alert" style="width:13px;height:13px;" aria-hidden="true"></i> Requires Guidance / Initiation</div>`
+        : `<span class="tag-chip" style="align-self:flex-start;">Accessible Without Formal Initiation</span>`;
+
+      const deepDiveParagraphs = d.deepDive.map(function (p) { return `<p>${p}</p>`; }).join(``);
+      const misItems = d.misconceptions.map(function (m) { return `<li>${m}</li>`; }).join(``);
+      const quoteBlocks = d.quotes.map(function (q) {
+        return `<blockquote class="pull-quote">“${q.text}”<cite>${q.ep}</cite></blockquote>`;
+      }).join(``);
+      const epTags = d.episodes.map(function (id) {
+        const ep = getEpisodeById(id);
+        return ep ? `<button type="button" class="filter-pill" style="min-height:36px;" onclick="selectEpisodeFromDrawer('${ep.id}')">${ep.code}: ${ep.title.split(`—`)[0].trim()}</button>` : ``;
+      }).join(``);
+
+      body.innerHTML = `
+        <div style="display:flex;flex-direction:column;gap:var(--space-sm);">
+          ${safetyBanner}
+          <span class="attribution-note">${formatEpisodeAttribution(d.episodes)}</span>
+          <p style="font-size:1rem;color:var(--on-surface);line-height:1.65;margin:var(--space-xs) 0 0 0;">${d.overview}</p>
+        </div>
+
+        <div>
+          <button
+            type="button"
+            id="drawer-deep-toggle"
+            class="toggle-depth-btn"
+            aria-expanded="false"
+            onclick="toggleDrawerDeepDive()"
+          >
+            <span>Expand Deep Dive (Philosophy, Stories &amp; Symbolism)</span>
+            <i data-lucide="chevron-down" style="width:14px;height:14px;" aria-hidden="true"></i>
+          </button>
+          <div id="drawer-deep-content" class="concept-deep-dive" style="margin-top:var(--space-md);">
+            ${deepDiveParagraphs}
+          </div>
+        </div>
+
+        <div class="drawer-section">
+          <h4>Common Misconceptions Cleared Up</h4>
+          <ul>${misItems}</ul>
+        </div>
+
+        <div class="drawer-section">
+          <h4>Practices vs. Explicit Guru / Initiation Requirements</h4>
+          <p style="margin:0 0 var(--space-xs) 0;">${d.practicesVsGuru}</p>
+          <p style="margin:0;color:var(--warning);font-size:0.86rem;"><strong>Caveat:</strong> ${d.guidanceNote}</p>
+        </div>
+
+        <div class="drawer-section">
+          <h4>Direct Pull Quotes</h4>
+          ${quoteBlocks}
+        </div>
+
+        <div class="drawer-section">
+          <h4>Source Episodes (Click to Filter Archive)</h4>
+          <div class="filter-row">${epTags}</div>
+        </div>
+      `;
+
+      openDrawerPanel();
+    }
+
+    function toggleDrawerDeepDive() {
+      const content = document.getElementById(`drawer-deep-content`);
+      const btn = document.getElementById(`drawer-deep-toggle`);
+      if (!content || !btn) return;
+      const isOpen = content.classList.toggle(`open`);
+      btn.setAttribute(`aria-expanded`, isOpen ? `true` : `false`);
+      btn.innerHTML = isOpen
+        ? `<span>Collapse Deep Dive</span><i data-lucide="chevron-up" style="width:14px;height:14px;" aria-hidden="true"></i>`
+        : `<span>Expand Deep Dive (Philosophy, Stories &amp; Symbolism)</span><i data-lucide="chevron-down" style="width:14px;height:14px;" aria-hidden="true"></i>`;
+      refreshIcons();
+    }
+
+    function openGlossaryDrawer() {
+      state.lastFocusedEl = document.activeElement;
+      const kicker = document.getElementById(`drawer-kicker`);
+      const title = document.getElementById(`drawer-title`);
+      const subtitle = document.getElementById(`drawer-subtitle`);
+      const body = document.getElementById(`drawer-body`);
+
+      if (!kicker || !title || !subtitle || !body) return;
+
+      kicker.textContent = `Quick Reference`;
+      title.textContent = `Sanskrit & Practice Glossary`;
+      subtitle.textContent = `${GLOSSARY.length} transcript-verified terms`;
+
+      body.innerHTML = `
+        <div style="display:flex;flex-direction:column;gap:var(--space-xs);">
+          <label for="drawer-glossary-filter" class="input-label">Search Terms</label>
+          <input type="search" id="drawer-glossary-filter" class="text-input" placeholder="Search Sanskrit terms…" oninput="filterDrawerGlossary(this.value)">
+        </div>
+        <div id="drawer-glossary-items" style="display:flex;flex-direction:column;gap:var(--space-sm);">
+          ${renderDrawerGlossaryList(``)}
+        </div>
+      `;
+
+      openDrawerPanel();
+    }
+
+    function renderDrawerGlossaryList(query) {
+      const q = query.trim().toLowerCase();
+      const matches = GLOSSARY.filter(function (g) {
+        return !q || g.term.toLowerCase().indexOf(q) !== -1 || g.meaning.toLowerCase().indexOf(q) !== -1;
+      });
+      if (!matches.length) {
+        return `<div class="empty-state">No terms match "${escapeHtml(query)}".</div>`;
+      }
+      return matches.map(function (g) {
+        return `
+          <div class="glossary-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--space-xs);flex-wrap:wrap;">
+              <strong style="font-family:var(--font-headline);font-size:1.3rem;color:var(--primary);">${g.term}</strong>
+              <span class="tag-chip">${g.category}</span>
+            </div>
+            <p class="glossary-def">${g.meaning}</p>
+            <span class="attribution-note">${formatEpisodeAttribution(g.episodes)}</span>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    function filterDrawerGlossary(val) {
+      const list = document.getElementById(`drawer-glossary-items`);
+      if (list) list.innerHTML = renderDrawerGlossaryList(val);
+    }
+
+    function openDrawerPanel() {
+      const backdrop = document.getElementById(`drawer-backdrop`);
+      const drawer = document.getElementById(`detail-drawer`);
+      const closeBtn = document.getElementById(`drawer-close-btn`);
+      if (backdrop) backdrop.classList.add(`open`);
+      if (drawer) drawer.classList.add(`open`);
+      refreshIcons();
+      if (closeBtn) closeBtn.focus();
+    }
+
+    function closeDrawer() {
+      const backdrop = document.getElementById(`drawer-backdrop`);
+      const drawer = document.getElementById(`detail-drawer`);
+      if (backdrop) backdrop.classList.remove(`open`);
+      if (drawer) drawer.classList.remove(`open`);
+      if (state.lastFocusedEl && typeof state.lastFocusedEl.focus === `function`) {
+        state.lastFocusedEl.focus();
+      }
+    }
+
+    // =========================================================================
+    // INTERACTIONS & FILTERS
+    // =========================================================================
+    function setDeityFilter(cat, btn) {
+      state.deityCat = cat;
+      setActivePill(`deity-filters`, btn);
+      renderDeities();
+    }
+
+    function setConceptFilter(cat, btn) {
+      state.conceptCat = cat;
+      setActivePill(`concept-filters`, btn);
+      renderConcepts();
+    }
+
+    function toggleConceptDepth(id) {
+      state.expandedConcepts[id] = !state.expandedConcepts[id];
+      renderConcepts();
+    }
+
+    function toggleAllConcepts() {
+      state.allConceptsExpanded = !state.allConceptsExpanded;
+      CONCEPTS.forEach(function (c) {
+        state.expandedConcepts[c.id] = state.allConceptsExpanded;
+      });
+      const label = document.getElementById(`toggle-all-concepts-label`);
+      if (label) {
+        label.textContent = state.allConceptsExpanded ? `Collapse All Deep Dives` : `Expand All Deep Dives`;
+      }
+      renderConcepts();
+    }
+
+    function setQaFilter(cat, btn) {
+      state.qaCat = cat;
+      setActivePill(`qa-filters`, btn);
+      renderQas();
+    }
+
+    function toggleQa(id) {
+      state.expandedQas[id] = !state.expandedQas[id];
+      renderQas();
+    }
+
+    function setGlossaryFilter(cat, btn) {
+      state.glossaryCat = cat;
+      setActivePill(`glossary-filters`, btn);
+      renderGlossary();
+    }
+
+    function filterGlossaryText(val) {
+      state.glossaryQuery = val;
+      renderGlossary();
+    }
+
+    function clearGlossaryFilter() {
+      state.glossaryQuery = ``;
+      state.glossaryCat = `All`;
+      const input = document.getElementById(`glossary-search`);
+      if (input) input.value = ``;
+      const allBtn = document.querySelector(`#glossary-filters .filter-pill[data-cat="All"]`);
+      setActivePill(`glossary-filters`, allBtn);
+      renderGlossary();
+    }
+
+    function toggleEpisodeFilter(epId) {
+      if (state.activeEpisodeId === epId) {
+        clearEpisodeFilter();
+        return;
+      }
+      state.activeEpisodeId = epId;
+      const ep = getEpisodeById(epId);
+      const bar = document.getElementById(`episode-filter-bar`);
+      const label = document.getElementById(`active-episode-label`);
+      if (bar && label && ep) {
+        label.textContent = `${ep.code} — ${ep.title}`;
+        bar.classList.add(`active`);
+      }
+      renderAll();
+    }
+
+    function selectEpisodeFromDrawer(epId) {
+      closeDrawer();
+      toggleEpisodeFilter(epId);
+      scrollToSection(`deities`);
+    }
+
+    function clearEpisodeFilter() {
+      state.activeEpisodeId = null;
+      const bar = document.getElementById(`episode-filter-bar`);
+      if (bar) bar.classList.remove(`active`);
+      renderAll();
+    }
+
+    function resetAllFilters() {
+      state.deityCat = `All`;
+      state.conceptCat = `All`;
+      state.qaCat = `All`;
+      state.glossaryCat = `All`;
+      state.glossaryQuery = ``;
+      state.activeEpisodeId = null;
+
+      const bar = document.getElementById(`episode-filter-bar`);
+      if (bar) bar.classList.remove(`active`);
+      const gInput = document.getElementById(`glossary-search`);
+      if (gInput) gInput.value = ``;
+
+      [`deity-filters`, `concept-filters`, `qa-filters`, `glossary-filters`].forEach(function (cid) {
+        const allBtn = document.querySelector(`#` + cid + ` .filter-pill[data-cat="All"]`);
+        setActivePill(cid, allBtn);
+      });
+
+      renderAll();
+    }
+
+    // Start Here 3-Card Entry Shortcuts
+    function applyStartHere(mode) {
+      clearEpisodeFilter();
+      if (mode === `beginner`) {
+        state.qaCat = `Daily Practice`;
+        const qaBtn = document.querySelector(`#qa-filters .filter-pill[data-cat="Daily Practice"]`);
+        setActivePill(`qa-filters`, qaBtn);
+        state.expandedQas[`qa-no-guru`] = true;
+
+        state.conceptCat = `Sadhana & Upasana`;
+        const cBtn = document.querySelector(`#concept-filters .filter-pill[data-cat="Sadhana & Upasana"]`);
+        setActivePill(`concept-filters`, cBtn);
+        state.expandedConcepts[`what-is-tantra`] = true;
+        state.expandedConcepts[`upasana-vs-sadhana`] = true;
+
+        renderAll();
+        scrollToSection(`qa`);
+      } else if (mode === `myths`) {
+        state.qaCat = `Safety & Myths`;
+        const qaBtn = document.querySelector(`#qa-filters .filter-pill[data-cat="Safety & Myths"]`);
+        setActivePill(`qa-filters`, qaBtn);
+        state.expandedQas[`qa-sex`] = true;
+        state.expandedQas[`qa-black-magic`] = true;
+        state.expandedQas[`qa-ouija-ghosts`] = true;
+
+        renderAll();
+        scrollToSection(`qa`);
+      } else if (mode === `deep`) {
+        state.conceptCat = `Cosmology & Energy`;
+        const cBtn = document.querySelector(`#concept-filters .filter-pill[data-cat="Cosmology & Energy"]`);
+        setActivePill(`concept-filters`, cBtn);
+        state.expandedConcepts[`shiva-shakti-maya`] = true;
+        state.expandedConcepts[`kundalini-chakras-granthis`] = true;
+        state.expandedConcepts[`three-bodies-astral-planes`] = true;
+
+        state.qaCat = `Philosophy`;
+        const qaBtn = document.querySelector(`#qa-filters .filter-pill[data-cat="Philosophy"]`);
+        setActivePill(`qa-filters`, qaBtn);
+        state.expandedQas[`qa-beyond-nirvana`] = true;
+
+        renderAll();
+        scrollToSection(`concepts`);
+      }
+    }
+
+    // =========================================================================
+    // GLOBAL INSTANT SEARCH ACROSS ALL ENTITIES
+    // =========================================================================
+    function handleGlobalSearch(query) {
+      const panel = document.getElementById(`search-results-panel`);
+      const list = document.getElementById(`search-results-list`);
+      const countEl = document.getElementById(`search-results-count`);
+      const clearBtn = document.getElementById(`search-clear-btn`);
+      if (!panel || !list || !countEl) return;
+
+      const q = query.trim().toLowerCase();
+      if (clearBtn) {
+        if (q.length > 0) clearBtn.classList.add(`visible`);
+        else clearBtn.classList.remove(`visible`);
+      }
+
+      if (q.length < 2) {
+        panel.classList.remove(`open`);
+        return;
+      }
+
+      const results = [];
+
+      DEITIES.forEach(function (d) {
+        const hay = (d.name + ` ` + d.epithet + ` ` + d.overview + ` ` + d.deepDive.join(` `) + ` ` + d.quotes.map(function (qt) { return qt.text; }).join(` `)).toLowerCase();
+        if (hay.indexOf(q) !== -1) {
+          results.push({
+            type: `Deity Dossier`,
+            title: d.name,
+            snippet: d.overview,
+            action: `openDeityFromSearch('${d.id}')`
+          });
+        }
+      });
+
+      CONCEPTS.forEach(function (c) {
+        const hay = (c.title + ` ` + c.summary + ` ` + c.deepDiveHtml).toLowerCase();
+        if (hay.indexOf(q) !== -1) {
+          results.push({
+            type: `Core Concept`,
+            title: c.title,
+            snippet: c.summary,
+            action: `openConceptFromSearch('${c.id}')`
+          });
+        }
+      });
+
+      QAS.forEach(function (qa) {
+        const hay = (qa.question + ` ` + qa.answerHtml + ` ` + qa.episodeLabel).toLowerCase();
+        if (hay.indexOf(q) !== -1) {
+          results.push({
+            type: `Q&A · ` + qa.category,
+            title: qa.question,
+            snippet: qa.episodeLabel,
+            action: `openQaFromSearch('${qa.id}')`
+          });
+        }
+      });
+
+      GLOSSARY.forEach(function (g) {
+        const hay = (g.term + ` ` + g.meaning).toLowerCase();
+        if (hay.indexOf(q) !== -1) {
+          results.push({
+            type: `Sanskrit Glossary`,
+            title: g.term,
+            snippet: g.meaning,
+            action: `openGlossaryFromSearch('${g.term.replace(/'/g, ``)}')`
+          });
+        }
+      });
+
+      EPISODES.forEach(function (ep) {
+        const hay = (ep.title + ` ` + ep.themes.join(` `) + ` ` + ep.takeaways.join(` `)).toLowerCase();
+        if (hay.indexOf(q) !== -1) {
+          results.push({
+            type: `TRS Episode`,
+            title: ep.code + ` — ` + ep.title,
+            snippet: ep.takeaways[0],
+            action: `openEpisodeFromSearch('${ep.id}')`
+          });
+        }
+      });
+
+      countEl.textContent = results.length + (results.length === 1 ? ` match` : ` matches`) + ` across the archive`;
+
+      if (!results.length) {
+        list.innerHTML = `<div class="empty-state">No entries found for "${escapeHtml(query)}". Try searching a Deity (Bhairava, Kali, Skanda), a Sanskrit term (Nyasa, Sankalpa, Maya), or a topic (Kundalini, Kumbh).</div>`;
+      } else {
+        list.innerHTML = results.slice(0, 24).map(function (r) {
+          return `
+            <button type="button" class="search-result-item" onclick="${r.action}">
+              <span class="deity-tradition">${r.type}</span>
+              <strong style="font-family:var(--font-headline);font-size:1.25rem;color:var(--on-surface);font-weight:500;">${r.title}</strong>
+              <span style="font-size:0.86rem;color:var(--on-surface-variant);line-height:1.45;">${r.snippet}</span>
+            </button>
+          `;
+        }).join(``);
+      }
+
+      panel.classList.add(`open`);
+    }
+
+    function openDeityFromSearch(id) {
+      closeSearchPanel();
+      openDeityDrawer(id);
+    }
+
+    function openConceptFromSearch(id) {
+      closeSearchPanel();
+      state.conceptCat = `All`;
+      const allBtn = document.querySelector(`#concept-filters .filter-pill[data-cat="All"]`);
+      setActivePill(`concept-filters`, allBtn);
+      state.expandedConcepts[id] = true;
+      renderConcepts();
+      const el = document.getElementById(`concept-` + id);
+      if (el) el.scrollIntoView({ behavior: `smooth`, block: `center` });
+    }
+
+    function openQaFromSearch(id) {
+      closeSearchPanel();
+      state.qaCat = `All`;
+      const allBtn = document.querySelector(`#qa-filters .filter-pill[data-cat="All"]`);
+      setActivePill(`qa-filters`, allBtn);
+      state.expandedQas[id] = true;
+      renderQas();
+      const el = document.getElementById(`qa-` + id);
+      if (el) el.scrollIntoView({ behavior: `smooth`, block: `center` });
+    }
+
+    function openGlossaryFromSearch(term) {
+      closeSearchPanel();
+      state.glossaryCat = `All`;
+      state.glossaryQuery = term;
+      const allBtn = document.querySelector(`#glossary-filters .filter-pill[data-cat="All"]`);
+      setActivePill(`glossary-filters`, allBtn);
+      const input = document.getElementById(`glossary-search`);
+      if (input) input.value = term;
+      renderGlossary();
+      scrollToSection(`glossary`);
+    }
+
+    function openEpisodeFromSearch(epId) {
+      closeSearchPanel();
+      const el = document.getElementById(`episode-` + epId);
+      if (el) el.scrollIntoView({ behavior: `smooth`, block: `center` });
+    }
+
+    function clearGlobalSearch() {
+      const input = document.getElementById(`global-search`);
+      if (input) input.value = ``;
+      const clearBtn = document.getElementById(`search-clear-btn`);
+      if (clearBtn) clearBtn.classList.remove(`visible`);
+      closeSearchPanel();
+    }
+
+    function closeSearchPanel() {
+      const panel = document.getElementById(`search-results-panel`);
+      if (panel) panel.classList.remove(`open`);
+    }
+
+    function renderAll() {
+      renderDeities();
+      renderConcepts();
+      renderQas();
+      renderGlossary();
+      renderEpisodes();
+    }
+
+    // =========================================================================
+    // INITIALIZATION & KEYBOARD ACCESSIBILITY
+    // =========================================================================
+    document.addEventListener(`keydown`, function (e) {
+      if (e.key === `Escape`) {
+        closeDrawer();
+        closeSearchPanel();
+      }
+      if ((e.key === `/` || (e.key === `k` && (e.metaKey || e.ctrlKey))) && document.activeElement.tagName !== `INPUT`) {
+        e.preventDefault();
+        const search = document.getElementById(`global-search`);
+        if (search) search.focus();
+      }
+    });
+
+    document.addEventListener(`click`, function (e) {
+      const panel = document.getElementById(`search-results-panel`);
+      const searchWrap = document.querySelector(`.search-field-wrap`);
+      if (panel && panel.classList.contains(`open`)) {
+        if (!panel.contains(e.target) && (!searchWrap || !searchWrap.contains(e.target))) {
+          closeSearchPanel();
+        }
+      }
+    });
+
+    // Update hero summary stats accurately from data arrays
+    (function initArchive() {
+      const setStat = function (id, val) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = String(val);
+      };
+      setStat(`stat-episodes`, EPISODES.length);
+      setStat(`stat-deities`, DEITIES.length);
+      setStat(`stat-concepts`, CONCEPTS.length);
+      setStat(`stat-qa`, QAS.length);
+      setStat(`stat-glossary`, GLOSSARY.length);
+
+      renderAll();
+      refreshIcons();
+    })();
+  </script>
+</body>
+</html>
